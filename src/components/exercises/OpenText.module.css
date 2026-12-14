@@ -5,14 +5,14 @@
 
 .instructions {
   composes: exercise-text from global;
-  color: var(--sub);
+  color: var(--sub-text);
   margin-bottom: var(--space-4);
 }
 
 .label {
   composes: eyebrow from global;
   display: block;
-  color: var(--sub);
+  color: var(--sub-text);
   margin-bottom: var(--space-2);
 }
 
@@ -21,14 +21,23 @@
   width: 100%;
   min-height: 96px;
   background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 3px 9px 4px 8px / 8px 4px 9px 3px;
+  color: var(--ink);
+  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+  resize: vertical;
+}
+
+.textarea:focus {
+  border-color: var(--accent);
 }
 
 .modelAnswer {
   composes: exercise-text from global;
   background: var(--paper);
-  border: 1px solid var(--border);
+  border: 1.5px dashed var(--sub);
   border-radius: 8px;
   padding: var(--space-4);
   margin-top: var(--space-4);

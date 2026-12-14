@@ -1,0 +1,173 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: {uid} (must match Firebase Auth request.auth.uid)
+// Fields:
+//   - role: string (required, enum: 'parent' | 'teacher') - Adult account type
+//   - displayName: string (required, length 0..80) - Display name of the adult user
+//   - createdAt: string (required, length 1..40, immutable) - ISO 8601 creation timestamp
+//   - updatedAt: string (required, length 1..40) - ISO 8601 last-update timestamp
+//
+// Subcollection: users/{uid}/profiles (legacy migration read/delete only)
+// Document ID: {profileId}
+//   - Read and delete permitted for owner {uid} only; create and update disabled.
+//
+// Collection: studentVaults
+// Document ID: {vaultId} (64-char lowercase SHA-256 hex digest of normalized username + ":" + pin)
+// Fields:
+//   - ownerUid: string (required, length 1..128, immutable) - Owning parent/teacher UID
+//   - profileId: string (required, length 1..128, immutable) - Student profile ID
+//   - nickname: string (required, length 1..30) - Child/student nickname
+//   - studentCode: string (required, length 2..30, immutable) - Normalized student login username
+//   - hasPin: bool (required, immutable) - Whether a PIN is set for this vault
+//   - progress: map (required, max 100 entries) - Progress map keyed by set/topic ID
+//   - createdAt: string (required, length 1..40, immutable) - ISO 8601 creation timestamp
+//   - updatedAt: string (required, length 1..40) - ISO 8601 last-update timestamp
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user is a non-anonymous adult account
+    function isAdult() {
+      return isAuthenticated() &&
+        request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    // Check if the authenticated user owns the document path scoped by userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Validate that vaultId is a 64-character lowercase SHA-256 hex digest
+    function isValidVaultId(vaultId) {
+      return vaultId.matches('^[0-9a-f]{64}$');
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields exist on the document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate string type and inclusive length bounds
+    function validStringLength(data, field, minLen, maxLen) {
+      return data[field] is string &&
+        data[field].size() >= minLen &&
+        data[field].size() <= maxLen;
+    }
+
+    // Validate that immutable fields remain unchanged on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUserAccount(data) {
+      let allowedFields = ['role', 'displayName', 'createdAt', 'updatedAt'];
+      return hasOnlyAllowedFields(data, allowedFields) &&
+        hasRequiredFields(data, allowedFields) &&
+        data.role is string &&
+        data.role in ['parent', 'teacher'] &&
+        validStringLength(data, 'displayName', 0, 80) &&
+        validStringLength(data, 'createdAt', 1, 40) &&
+        validStringLength(data, 'updatedAt', 1, 40);
+    }
+
+    function isValidStudentVault(data) {
+      let allowedFields = [
+        'ownerUid',
+        'profileId',
+        'nickname',
+        'studentCode',
+        'hasPin',
+        'progress',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasOnlyAllowedFields(data, allowedFields) &&
+        hasRequiredFields(data, allowedFields) &&
+        validStringLength(data, 'ownerUid', 1, 128) &&
+        validStringLength(data, 'profileId', 1, 128) &&
+        validStringLength(data, 'nickname', 1, 30) &&
+        validStringLength(data, 'studentCode', 2, 30) &&
+        data.hasPin is bool &&
+        data.progress is map &&
+        data.progress.size() <= 100 &&
+        validStringLength(data, 'createdAt', 1, 40) &&
+        validStringLength(data, 'updatedAt', 1, 40);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{uid} {
+      allow read: if isAdult() && isOwner(uid);
+      allow create: if isAdult() && isOwner(uid) && isValidUserAccount(request.resource.data);
+      allow update: if isAdult() &&
+        isOwner(uid) &&
+        isValidUserAccount(request.resource.data) &&
+        areImmutableFieldsUnchanged(['createdAt']) &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+
+      // Legacy profiles subcollection: read/delete for migration only
+      match /profiles/{profileId} {
+        allow read, delete: if isAdult() && isOwner(uid);
+        allow create, update: if false;
+      }
+    }
+
+    match /studentVaults/{vaultId} {
+      // Single-doc lookup requires knowing the exact 64-char hex vaultId
+      allow get: if isAuthenticated() && isValidVaultId(vaultId);
+      // Only the owning non-anonymous adult can list/query their student vaults
+      allow list: if isAdult() && resource.data.ownerUid == request.auth.uid;
+      allow create: if isAdult() &&
+        isValidVaultId(vaultId) &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        isValidStudentVault(request.resource.data);
+      allow update: if isAuthenticated() &&
+        isValidVaultId(vaultId) &&
+        isValidStudentVault(request.resource.data) &&
+        areImmutableFieldsUnchanged(['ownerUid', 'profileId', 'studentCode', 'hasPin', 'createdAt']) &&
+        request.resource.data.ownerUid == resource.data.ownerUid &&
+        request.resource.data.profileId == resource.data.profileId &&
+        request.resource.data.studentCode == resource.data.studentCode &&
+        request.resource.data.hasPin == resource.data.hasPin &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          (isAdult() && request.auth.uid == resource.data.ownerUid) ||
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['progress', 'updatedAt'])
+        );
+      allow delete: if isAdult() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Explicit default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -36,6 +36,7 @@ export function ErrorCorrection({ exercise, onSubmit }: Props) {
             className={styles.token}
             onClick={() => setSelectedIndex(index)}
             aria-pressed={selectedIndex === index}
+            disabled={submitted}
           >
             {token}
           </button>
@@ -43,7 +44,7 @@ export function ErrorCorrection({ exercise, onSubmit }: Props) {
       </p>
       <label className={styles.label}>
         Forma corectă
-        <input className={styles.input} value={correction} onChange={(e) => setCorrection(e.target.value)} />
+        <input className={styles.input} value={correction} onChange={(e) => setCorrection(e.target.value)} disabled={submitted} />
       </label>
       <MarkerButton
         color="var(--marker-ortograme)"

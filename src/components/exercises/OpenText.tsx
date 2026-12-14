@@ -27,7 +27,7 @@ export function OpenText({ exercise, onSubmit }: Props) {
       <p className={styles.instructions}>{exercise.response.instructions}</p>
       <label className={styles.label}>
         Răspunsul tău
-        <textarea className={styles.textarea} value={answer} onChange={(e) => setAnswer(e.target.value)} />
+        <textarea className={styles.textarea} value={answer} onChange={(e) => setAnswer(e.target.value)} disabled={submitted} />
       </label>
       {!revealed && (
         <button

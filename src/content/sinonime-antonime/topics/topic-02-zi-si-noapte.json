@@ -6,15 +6,124 @@
   "relation": "antonym",
   "title": "Zi și noapte",
   "focusWords": [
-    { "id": "fw-cald", "headword": "cald", "partOfSpeech": "adjectiv", "meaningNote": "cu temperatură ridicată" },
-    { "id": "fw-mare", "headword": "mare", "partOfSpeech": "adjectiv", "meaningNote": "cu dimensiuni mari" }
+    {
+      "id": "fw-luminos",
+      "headword": "luminos",
+      "partOfSpeech": "adjectiv",
+      "meaningNote": "plin de lumină, ca în mijlocul zilei"
+    },
+    {
+      "id": "fw-treaz",
+      "headword": "treaz",
+      "partOfSpeech": "adjectiv",
+      "meaningNote": "care nu doarme, activ și atent"
+    }
   ],
   "exercises": [
-    { "id": "ex-topic02-mcq-01", "stage": "guided", "responseMode": "multipleChoice", "difficulty": 1, "targetIds": ["fw-cald"], "prompt": "Alege răspunsul corect.", "response": { "text": "Alege un cuvânt cu înțeles opus lui «cald».", "options": ["rece", "fierbinte", "călduț"], "correctIndices": [0] } },
-    { "id": "ex-topic02-fillblank-01", "stage": "guided", "responseMode": "fillBlank", "difficulty": 1, "targetIds": ["fw-mare"], "prompt": "Completează spațiul liber.", "response": { "text": "Opusul lui «mare» este ___.", "correctAnswers": ["mic", "mică"] } },
-    { "id": "ex-topic02-wordbank-01", "stage": "guided", "responseMode": "wordBank", "difficulty": 2, "targetIds": ["fw-mare"], "prompt": "Alege din bancă forma potrivită pentru fiecare spațiu.", "response": { "text": "Elefantul este {{b1}}, iar furnica este {{b2}}.", "bank": [ {"id":"wb-mare","word":"mare"}, {"id":"wb-mica","word":"mică"} ], "blanks": [ {"marker":"b1","correctWordId":"wb-mare"}, {"marker":"b2","correctWordId":"wb-mica"} ] } },
-    { "id": "ex-topic02-error-01", "stage": "independent", "responseMode": "errorCorrection", "difficulty": 2, "targetIds": ["fw-cald"], "prompt": "Găsește și corectează cuvântul care nu se potrivește.", "response": { "tokens": ["Vara,", "afară", "este", "rece", "în", "fiecare", "zi."], "errorTokenIndex": 3, "correctToken": "cald", "explanation": "Vara afară e de obicei «cald», nu «rece» — «rece» nu are sens pentru anotimpul vara." } },
-    { "id": "ex-topic02-mcq-02", "stage": "independent", "responseMode": "multipleChoice", "difficulty": 2, "targetIds": ["fw-mare"], "prompt": "Alege răspunsul corect.", "response": { "text": "Alege propoziția care are sens.", "options": ["Un elefant este mic, cât o furnică.", "Un elefant este mare, mult mai mare decât o furnică."], "correctIndices": [1] } },
-    { "id": "ex-topic02-free-01", "stage": "transfer", "responseMode": "openText", "difficulty": 2, "targetIds": ["fw-cald", "fw-mare"], "prompt": "Scrie o propoziție proprie cu un cuvânt care înseamnă opusul lui «cald» sau al lui «mare».", "response": { "instructions": "Folosește cel puțin unul dintre cele două cuvinte.", "modelAnswer": "Furnica este foarte mică, iar afară iarna este rece.", "selfCheckCriteria": ["Am folosit un cuvânt cu înțeles opus lui «cald» sau «mare»?", "Propoziția are sens?"] } }
+    {
+      "id": "ex-topic02-mcq-01",
+      "stage": "guided",
+      "responseMode": "multipleChoice",
+      "difficulty": 1,
+      "targetIds": ["fw-luminos"],
+      "prompt": "Alege cuvântul cu înțeles opus.",
+      "response": {
+        "text": "Ziua, balconul nostru este luminos. Ce cuvânt are înțeles opus lui «luminos» când se lasă noaptea?",
+        "options": ["întunecat", "strălucitor", "senin"],
+        "correctIndices": [0]
+      }
+    },
+    {
+      "id": "ex-topic02-fillblank-01",
+      "stage": "guided",
+      "responseMode": "fillBlank",
+      "difficulty": 1,
+      "targetIds": ["fw-treaz"],
+      "prompt": "Completează cu un cuvânt cu înțeles opus.",
+      "response": {
+        "text": "Opusul lui «treaz», când cineva doarme deja noaptea, este ___.",
+        "correctAnswers": ["adormit", "adormită"]
+      }
+    },
+    {
+      "id": "ex-topic02-wordbank-01",
+      "stage": "guided",
+      "responseMode": "wordBank",
+      "difficulty": 2,
+      "targetIds": ["fw-luminos", "fw-treaz"],
+      "prompt": "Alege din bancă forma potrivită pentru fiecare spațiu.",
+      "response": {
+        "text": "La prânz, orașul este {{b1}} și plin de oameni, iar spre miezul nopții devine liniștit și {{b2}}.",
+        "bank": [
+          { "id": "wb-luminos", "word": "luminos" },
+          { "id": "wb-intunecat", "word": "întunecat" },
+          { "id": "wb-treaz", "word": "treaz" }
+        ],
+        "blanks": [
+          { "marker": "b1", "correctWordId": "wb-luminos" },
+          { "marker": "b2", "correctWordId": "wb-intunecat" }
+        ]
+      }
+    },
+    {
+      "id": "ex-topic02-mcq-02",
+      "stage": "guided",
+      "responseMode": "multipleChoice",
+      "difficulty": 1,
+      "targetIds": ["fw-treaz"],
+      "prompt": "Alege varianta potrivită.",
+      "response": {
+        "text": "Bufnița stă trează toată noaptea, spre deosebire de vrăbiile care dorm în cuib. Care cuvânt are înțeles opus lui «treaz»?",
+        "options": ["adormit", "atent", "vioi"],
+        "correctIndices": [0]
+      }
+    },
+    {
+      "id": "ex-topic02-error-01",
+      "stage": "independent",
+      "responseMode": "errorCorrection",
+      "difficulty": 2,
+      "targetIds": ["fw-luminos"],
+      "prompt": "Găsește cuvântul nepotrivit pentru miezul nopții și înlocuiește-l cu opusul lui «luminos».",
+      "response": {
+        "tokens": ["La", "miezul", "nopții,", "fără", "lună,", "drumul", "era", "luminos", "până", "la", "răsărit."],
+        "errorTokenIndex": 7,
+        "correctToken": "întunecat",
+        "explanation": "Fără lună la miezul nopții, drumul este «întunecat», opusul lui «luminos»."
+      }
+    },
+    {
+      "id": "ex-topic02-mcq-03",
+      "stage": "independent",
+      "responseMode": "multipleChoice",
+      "difficulty": 2,
+      "targetIds": ["fw-treaz"],
+      "prompt": "Alege propoziția în care perechea de cuvinte cu înțeles opus este folosită logic.",
+      "response": {
+        "text": "Care propoziție despre seară are sens?",
+        "options": [
+          "Când s-a lăsat seara, cățelul era deja adormit în culcuș, în timp ce bunicul a rămas treaz să citească.",
+          "Când s-a lăsat seara, cățelul era deja treaz în somn adânc, în timp ce bunicul a rămas adormit să citească.",
+          "Când s-a lăsat seara, amândoi erau la fel de treji, adică dormeau duși de o oră."
+        ],
+        "correctIndices": [0]
+      }
+    },
+    {
+      "id": "ex-topic02-free-01",
+      "stage": "transfer",
+      "responseMode": "openText",
+      "difficulty": 2,
+      "targetIds": ["fw-luminos", "fw-treaz"],
+      "prompt": "Scrie una sau două propoziții despre zi și noapte în care să folosești o pereche de cuvinte cu înțeles opus («luminos» / «întunecat» sau «treaz» / «adormit»).",
+      "response": {
+        "instructions": "Folosește ambele cuvinte din perechea aleasă într-o situație realistă de zi și noapte.",
+        "modelAnswer": "Ziua, parcul este luminos și animat, iar noaptea devine întunecat și liniștit.",
+        "selfCheckCriteria": [
+          "Am folosit două cuvinte cu înțeles opus legate de zi și noapte?",
+          "Situația descrisă are sens și propozițiile sunt scrise corect?"
+        ]
+      }
+    }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "set-03-consoane-vocale-duble",
   "order": 3,
-  "characterId": null,
+  "characterId": "char-catel",
   "title": "Consoane și vocale duble",
   "pairs": [
     { "id": "og-stiinta-stinta", "formA": "știință", "formB": "ștință", "explanation": "«Știință» se scrie cu doi «i» apropiați, care se pronunță în silabe diferite (ști-in-ță) — nu «ștință», cu un singur «i».", "contrastExamples": ["Matematica e o știință exactă, bazată pe demonstrații.", "Profesoara de științe ale naturii ne-a dat un experiment nou."] },

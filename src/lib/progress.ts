@@ -1,6 +1,66 @@
 import type { ItemProgress, ProgressStore } from '../types/progress';
 
-const STORAGE_KEY = 'evaluarea-ro:progress:v1';
+const GUEST_STORAGE_KEY = 'evaluarea-ro:progress:v1';
+
+let activeNamespace: string | null = null;
+const progressListeners = new Set<(store: ProgressStore) => void>();
+
+function activeStorageKey(): string {
+  return activeNamespace === null ? GUEST_STORAGE_KEY : `${GUEST_STORAGE_KEY}:${activeNamespace}`;
+}
+
+function readProgressFromKey(storageKey: string): ProgressStore {
+  try {
+    const raw = window.localStorage.getItem(storageKey);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (typeof parsed !== 'object' || parsed === null) return {};
+    return parsed as ProgressStore;
+  } catch {
+    return {};
+  }
+}
+
+function writeProgressToKey(storageKey: string, store: ProgressStore): void {
+  try {
+    window.localStorage.setItem(storageKey, JSON.stringify(store));
+  } catch {
+    // localStorage indisponibil (mod privat etc.) — progresul rămâne doar în memorie pentru sesiunea curentă
+  }
+}
+
+function notifyProgressListeners(store: ProgressStore): void {
+  for (const listener of progressListeners) {
+    listener(store);
+  }
+}
+
+export function setActiveProgressNamespace(namespace: string | null): void {
+  activeNamespace = namespace;
+}
+
+export function replaceActiveProgress(store: ProgressStore): void {
+  writeProgressToKey(activeStorageKey(), store);
+}
+
+export function loadGuestProgress(): ProgressStore {
+  return readProgressFromKey(GUEST_STORAGE_KEY);
+}
+
+export function clearGuestProgress(): void {
+  try {
+    window.localStorage.removeItem(GUEST_STORAGE_KEY);
+  } catch {
+    // localStorage indisponibil
+  }
+}
+
+export function subscribeProgressChanges(listener: (store: ProgressStore) => void): () => void {
+  progressListeners.add(listener);
+  return () => {
+    progressListeners.delete(listener);
+  };
+}
 
 /**
  * Construieste cheia canonica de progres pentru o pereche unitate/set, folosita atat ca
@@ -17,23 +77,11 @@ function emptyItemProgress(): ItemProgress {
 }
 
 export function loadProgress(): ProgressStore {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null) return {};
-    return parsed as ProgressStore;
-  } catch {
-    return {};
-  }
+  return readProgressFromKey(activeStorageKey());
 }
 
 function saveProgress(store: ProgressStore): void {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-  } catch {
-    // localStorage indisponibil (mod privat etc.) — progresul rămâne doar în memorie pentru sesiunea curentă
-  }
+  writeProgressToKey(activeStorageKey(), store);
 }
 
 export function getItemProgress(store: ProgressStore, key: string): ItemProgress {
@@ -62,6 +110,7 @@ export function markExerciseCompleted(key: string, exerciseId: string): Progress
     [key]: { ...current, completedExerciseIds, lastAccessedAt: new Date().toISOString() },
   };
   saveProgress(next);
+  notifyProgressListeners(next);
   return next;
 }
 
@@ -77,6 +126,7 @@ export function markOpenTextSelfCheck(key: string, exerciseId: string, ok: boole
     },
   };
   saveProgress(next);
+  notifyProgressListeners(next);
   return next;
 }
 

@@ -25,3 +25,16 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local env files (keep .env.example as template)
+.env
+.env.*
+!.env.example
+
+# Local-only documentation, reference PDFs, raw assets, and agent configs
+docs/
+pdf/
+wimpy img/
+.claude/
+.agent
+CLAUDE.md

@@ -18,7 +18,7 @@
 
 .modeLabel {
   composes: eyebrow from global;
-  color: var(--sub);
+  color: var(--sub-text);
 }
 
 .group {
@@ -32,11 +32,11 @@
   }
 }
 
-/* Desktop: foaie plafonata si centrata, titlu aliniat cu grila — acelasi fix ca in
-   OrtogrameHome.module.css (explicatia completa si calculul celor 1152px acolo). */
+/* Desktop: foaie plafonata la 1600px si centrata, titlu aliniat cu grila — acelasi tipar ca in
+   OrtogrameHome.module.css. */
 @media (min-width: 768px) {
   .screen {
-    max-width: 1152px;
+    max-width: 1600px;
     margin: 0 auto;
   }
 
@@ -71,8 +71,9 @@
   width: 100%;
   text-align: left;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
   background: var(--paper);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -85,10 +86,20 @@
 
 .workInProgress {
   composes: eyebrow from global;
-  color: var(--sub);
+  color: var(--sub-text);
 }
 
 .percent {
   composes: eyebrow from global;
   color: var(--accent);
+}
+
+.stateIconLocked {
+  color: var(--sub-text);
+  flex-shrink: 0;
+}
+
+.stateIconDone {
+  color: #d99b1e;
+  flex-shrink: 0;
 }

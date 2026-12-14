@@ -39,4 +39,12 @@ describe('FillBlank', () => {
     render(<FillBlank exercise={exercise} onSubmit={vi.fn()} />);
     expect(screen.getByRole('textbox')).toHaveClass(styles.input);
   });
+
+  it('campul de raspuns se dezactiveaza dupa trimitere', async () => {
+    const user = userEvent.setup();
+    render(<FillBlank exercise={exercise} onSubmit={vi.fn()} />);
+    await user.type(screen.getByRole('textbox'), 'ia');
+    await user.click(screen.getByRole('button', { name: /verifică/i }));
+    expect(screen.getByRole('textbox')).toBeDisabled();
+  });
 });

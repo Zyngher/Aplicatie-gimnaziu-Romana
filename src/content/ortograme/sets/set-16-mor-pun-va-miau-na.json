@@ -3,7 +3,7 @@
   "id": "set-16-mor-pun-va-miau-na",
   "order": 16,
   "characterId": null,
-  "title": "Mor / M-or, Pun / P-un, Va / V-a, Miau / Mi-au, Na / N-a",
+  "title": "Mor / M-or, Cumva / Cum va, Va / V-a, Miau / Mi-au, Na / N-a",
   "pairs": [
     {
       "id": "og-mor-m-or",
@@ -16,13 +16,13 @@
       ]
     },
     {
-      "id": "og-pun-p-un",
-      "formA": "pun",
-      "formB": "p-un",
-      "explanation": "„Pun” e verbul „a pune” la persoana I sau a III-a („eu pun”, „ei pun”). „P-un” e o formă mai rar întâlnită, scrisă cu cratimă, din prepoziția „pe” + articolul „un” („pe un”), rostite împreună — apare mai ales în poezii sau texte populare.",
+      "id": "og-cumva-cum-va",
+      "formA": "cumva",
+      "formB": "cum va",
+      "explanation": "„Cumva” (un singur cuvânt) e adverb — înseamnă „într-un fel oarecare”, „din întâmplare” sau apare în întrebări și avertismente („dacă cumva”, „să nu cumva”). „Cum va” (două cuvinte) e adverbul „cum” + auxiliarul de viitor „va”, urmat de un verb la viitor.",
       "contrastExamples": [
-        "Eu pun (verbul „a pune”) cărțile pe raft în fiecare seară.",
-        "Balada „Miorița” începe cu versul „Pe-un picior de plai”, scris uneori și „p-un picior de plai”."
+        "Ai văzut cumva (din întâmplare) caietul meu de matematică?",
+        "Sunt curios cum va (în ce fel urmează să) arăta noul teren de sport."
       ]
     },
     {
@@ -105,11 +105,11 @@
       "responseMode": "fillBlank",
       "difficulty": 1,
       "theme": "school",
-      "targetIds": ["og-pun-p-un"],
+      "targetIds": ["og-cumva-cum-va"],
       "prompt": "Completează spațiul liber cu forma corectă.",
       "response": {
-        "text": "În fiecare seară, ___ cărțile pe raft, la locul lor.",
-        "correctAnswers": ["pun"]
+        "text": "Ai văzut ___ penarul meu albastru prin clasă?",
+        "correctAnswers": ["cumva"]
       }
     },
     {
@@ -165,13 +165,13 @@
       "stage": "transfer",
       "responseMode": "openText",
       "difficulty": 2,
-      "targetIds": ["og-pun-p-un", "og-miau-mi-au"],
-      "prompt": "Scrie două propoziții proprii: una cu „pun”/„p-un”, una cu „miau”/„mi-au”.",
+      "targetIds": ["og-cumva-cum-va", "og-miau-mi-au"],
+      "prompt": "Scrie două propoziții proprii: una cu „cumva”/„cum va”, una cu „miau”/„mi-au”.",
       "response": {
         "instructions": "Folosește fiecare pereche cel puțin o dată.",
-        "modelAnswer": "În fiecare dimineață pun ghiozdanul lângă ușă. Vecinii mi-au spus că pisica lor a fugit de acasă.",
+        "modelAnswer": "Să nu cumva să uiți cheia acasă. Vecinii mi-au spus că pisica lor doarme pe terasă.",
         "selfCheckCriteria": [
-          "Am folosit „pun”/„p-un” corect?",
+          "Am folosit „cumva”/„cum va” corect?",
           "Am folosit „miau”/„mi-au” corect?",
           "Propozițiile au sens?"
         ]

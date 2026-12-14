@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "set-04-scrierea-cu-nn",
   "order": 4,
-  "characterId": null,
+  "characterId": "char-catel-spagat",
   "title": "Scrierea cu NN",
   "pairs": [
     { "id": "og-innopta-inopta", "formA": "a înnopta", "formB": "a înopta", "explanation": "«Înnopta» se scrie cu doi «n» — prefixul «în-» se adaugă unui cuvânt care începe deja cu «n» («noapte»), deci cele două litere «n» se păstrează amândouă. Nu «a înopta», cu un singur «n».", "contrastExamples": ["Călătorii s-au grăbit să ajungă la cabană înainte să înnopteze.", "Afară se înnoptase deja când am terminat tema."] },

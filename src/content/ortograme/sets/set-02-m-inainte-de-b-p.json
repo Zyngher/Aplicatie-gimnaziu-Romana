@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "set-02-m-inainte-de-b-p",
   "order": 2,
-  "characterId": null,
+  "characterId": "char-pepene",
   "title": "M înainte de B și P",
   "pairs": [
     { "id": "og-imparat-inparat", "formA": "împărat", "formB": "înpărat", "explanation": "Înainte de «p» și «b» se scrie întotdeauna «m», nu «n» — chiar și atunci când litera vine dintr-un prefix care în alte cazuri se scrie cu «n» (ex. in-discret, dar îm-părat). «Înpărat» nu e o formă corectă.", "contrastExamples": ["A fost odată ca niciodată un împărat bogat, care avea trei fete.", "Împăratul a poruncit ca împărăția să fie împărțită celor trei fiice."] },

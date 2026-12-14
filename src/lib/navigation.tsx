@@ -2,6 +2,7 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from 're
 
 export type Screen =
   | { name: 'home' }
+  | { name: 'account' }
   | { name: 'ortogrameHome' }
   | { name: 'setDetail'; setId: string }
   | { name: 'exercise'; setId: string; exerciseIndex: number }

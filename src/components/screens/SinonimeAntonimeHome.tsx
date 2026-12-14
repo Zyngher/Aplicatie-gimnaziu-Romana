@@ -3,6 +3,7 @@ import { buildProgressKey, getSetProgressPercent } from '../../lib/progress';
 import { computeAuthoredChainUnlockState, isIndexModeActive } from '../../lib/unlock';
 import { useNavigation } from '../../lib/navigation';
 import { HomeButton } from '../HomeButton';
+import { LockIcon, StarIcon } from '../NotebookIcons';
 import type { SynAntManifestEntry } from '../../types/synant';
 import styles from './SinonimeAntonimeHome.module.css';
 
@@ -83,7 +84,13 @@ export function SinonimeAntonimeHome() {
                       if (clickable) navigation.push({ name: 'topicDetail', topicId: entry.id });
                     }}
                   >
-                    {entry.title}
+                    {authored && !unlocked && (
+                      <LockIcon size={16} className={styles.stateIconLocked} />
+                    )}
+                    {authored && percent === 100 && (
+                      <StarIcon size={16} filled className={styles.stateIconDone} />
+                    )}
+                    <span>{entry.title}</span>
                     {!authored && <span className={styles.workInProgress}> (Conținut în lucru)</span>}
                     {authored && <span className={styles.percent}> ({percent}%)</span>}
                   </button>

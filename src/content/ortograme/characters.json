@@ -6,5 +6,78 @@
     "bio": "O exploratoare urbană cu o cameră video, mereu în căutare de conținut nou.",
     "avatarAsset": "/mascots/mira-avatar.png",
     "themeColorHex": "#2E7D6B"
+  },
+  {
+    "id": "char-frogo-gnom",
+    "name": "Frogo-Gnom",
+    "tagline": "Păzește regulile cu pălăria lui roșie.",
+    "bio": "Un mic gnom curios cu pălărie roșie și o floricică în grijă — desenat de un elev.",
+    "avatarAsset": "/mascots/frogo-gnom-avatar.png",
+    "celebrationAsset": "/mascots/frogo-gnom-celebrate.png",
+    "themeColorHex": "#C23B33"
+  },
+  {
+    "id": "char-pepene",
+    "name": "Pepenele Vesel",
+    "tagline": "Îți ține pumnii la fiecare literă!",
+    "bio": "O felie veselă de pepene mereu pusă pe joacă — desenată de un elev.",
+    "avatarAsset": "/mascots/pepene-avatar.png",
+    "themeColorHex": "#2E7D6B"
+  },
+  {
+    "id": "char-catel",
+    "name": "Cățelul cu Coif",
+    "tagline": "Sărbătorește fiecare exercițiu rezolvat.",
+    "bio": "Un cățel jucăuș cu coif de petrecere — desenat de un elev.",
+    "avatarAsset": "/mascots/catel-avatar.png",
+    "themeColorHex": "#5B3A2A"
+  },
+  {
+    "id": "char-catel-spagat",
+    "name": "Cățelul Acrobat",
+    "tagline": "Face șpagatul de bucurie la fiecare răspuns corect!",
+    "bio": "Un cățel jucăuș care face șpagatul — desenat de un elev.",
+    "avatarAsset": "/mascots/catel-spagat.png",
+    "themeColorHex": "#5B3A2A"
+  },
+  {
+    "id": "char-brate-robotice",
+    "name": "Brațele Robotice",
+    "tagline": "Îți dau o mână de ajutor mecanică la ortograme!",
+    "bio": "Brațe robotice articulate desenate în creion de un elev.",
+    "avatarAsset": "/mascots/brate-robotice.png",
+    "themeColorHex": "#455A64"
+  },
+  {
+    "id": "char-dragon",
+    "name": "Dragonul",
+    "tagline": "Păzește comoara cuvintelor scrise corect.",
+    "bio": "Un dragon prietenos desenat în creion de un elev.",
+    "avatarAsset": "/mascots/dragon.png",
+    "themeColorHex": "#2E7D6B"
+  },
+  {
+    "id": "char-printesa",
+    "name": "Prințesa",
+    "tagline": "Scrie povești fără nicio greșeală din castelul ei.",
+    "bio": "O prințesă de lângă castel desenată în creion de un elev.",
+    "avatarAsset": "/mascots/printesa.png",
+    "themeColorHex": "#8E44AD"
+  },
+  {
+    "id": "char-cosmonaut",
+    "name": "Cosmonautul cu Con",
+    "tagline": "Găsește imediat ortograma suspectă din propoziție!",
+    "bio": "Un personaj simpatic cu con pe cap desenat de un elev.",
+    "avatarAsset": "/mascots/cosmonaut.png",
+    "themeColorHex": "#C23B33"
+  },
+  {
+    "id": "char-roata",
+    "name": "Roata Norocoasă",
+    "tagline": "Învârte norocul de partea ta la fiecare exercițiu!",
+    "bio": "O roată cu spițe desenată în creion de un elev.",
+    "avatarAsset": "/mascots/roata.png",
+    "themeColorHex": "#6D4C41"
   }
 ]

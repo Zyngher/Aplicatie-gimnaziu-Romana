@@ -23,27 +23,39 @@ export function TopicDetail() {
       </button>
       <HomeButton />
       <h1 className={styles.title}>{topic.title}</h1>
-      <ol className={styles.exerciseList}>
-        {topic.exercises.map((exercise, index) => (
-          <li key={exercise.id}>
-            <button
-              type="button"
-              className={styles.exerciseButton}
-              onClick={() => navigation.push({ name: 'synantExercise', topicId: topic.id, exerciseIndex: index })}
-            >
-              {stageLabels[exercise.stage]} — {exercise.prompt}
-              {completedIds.has(exercise.id) && <span className={styles.completedMark}>✓</span>}
-            </button>
-          </li>
-        ))}
-      </ol>
-      <h2 className={styles.wordsHeading}>Ce trebuie să știi</h2>
-      {topic.focusWords.map((word) => (
-        <section key={word.id} className={styles.word}>
-          <h3 className={styles.wordTitle}>{word.headword}</h3>
-          <p className={styles.meaningNote}>{word.partOfSpeech} — {word.meaningNote}</p>
-        </section>
-      ))}
+      <div className={styles.columns}>
+        <div>
+          <h2 className={styles.sectionHeading}>Exerciții</h2>
+          <ol className={styles.exerciseList}>
+            {topic.exercises.map((exercise, index) => (
+              <li key={exercise.id}>
+                <button
+                  type="button"
+                  className={styles.exerciseButton}
+                  onClick={() => navigation.push({ name: 'synantExercise', topicId: topic.id, exerciseIndex: index })}
+                >
+                  {stageLabels[exercise.stage]} — {exercise.prompt}
+                  {completedIds.has(exercise.id) && (
+                    <>
+                      <span className={styles.completedMark} aria-hidden="true">✓</span>
+                      <span className="sr-only"> (completat)</span>
+                    </>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div>
+          <h2 className={styles.wordsHeading}>Ce trebuie să știi</h2>
+          {topic.focusWords.map((word) => (
+            <section key={word.id} className={styles.word}>
+              <h3 className={styles.wordTitle}>{word.headword}</h3>
+              <p className={styles.meaningNote}>{word.partOfSpeech} — {word.meaningNote}</p>
+            </section>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

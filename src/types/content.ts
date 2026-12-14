@@ -6,6 +6,7 @@ export interface GuideCharacter {
   tagline: string;
   bio: string;
   avatarAsset: string;
+  celebrationAsset?: string;
   themeColorHex: string;
 }
 

@@ -1,0 +1,332 @@
+.screen {
+  composes: notebook-page content-column from global;
+}
+
+.header {
+  margin-bottom: var(--space-6);
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.devPill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(126, 200, 227, 0.25);
+  border: 1px solid rgba(126, 200, 227, 0.75);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.primaryLink,
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45em 0.95em;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primaryLink {
+  background: var(--accent);
+  border: 1.5px solid var(--accent);
+  color: var(--paper);
+}
+
+.secondaryLink {
+  composes: action-button from global;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.secondaryLink:hover {
+  border-color: var(--accent);
+  color: var(--accent-pen);
+}
+
+.title {
+  composes: heading-1 from global;
+  margin: 0 0 var(--space-2);
+}
+
+.subtitle {
+  margin: 0 0 var(--space-4);
+  font-size: 17px;
+  color: var(--sub-text);
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-3);
+}
+
+.kpiCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: rgba(253, 250, 243, 0.92);
+}
+
+.kpiNumber {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent-pen);
+  line-height: 1.15;
+}
+
+.kpiLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.section {
+  margin-bottom: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px dashed rgba(141, 129, 117, 0.35);
+}
+
+.sectionHead {
+  margin-bottom: var(--space-3);
+}
+
+.sectionTitle {
+  composes: heading-2 from global;
+  margin: 0 0 var(--space-1);
+}
+
+.sectionDesc {
+  margin: 0;
+  font-size: 15px;
+  color: var(--sub-text);
+}
+
+.calloutTip {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 10px;
+  background: rgba(245, 207, 90, 0.2);
+  border: 1px dashed #e6b84c;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+@keyframes stickerHop {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-12px) scale(1.16) rotate(-6deg);
+  }
+  70% {
+    transform: translateY(2px) scale(0.95) rotate(4deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.stickerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-4);
+}
+
+.stickerCard {
+  --card-theme: #c23b33;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-3) var(--space-2);
+  border: 0;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 42%, rgba(245, 207, 90, 0.18), transparent 68%);
+  text-align: center;
+  transition: transform 0.16s ease-out;
+}
+
+.stickerCard:hover {
+  transform: translateY(-3px);
+}
+
+.setTag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(253, 250, 243, 0.92);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--sub-text);
+}
+
+.stickerImg {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  margin: var(--space-1) 0;
+}
+
+.stickerImgBounce {
+  animation: stickerHop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stickerName {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.stickerSet {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub-text);
+}
+
+.stickerTagline {
+  font-family: var(--font-speech);
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.threeCol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+
+.infoCard,
+.demoPadCard,
+.featureCard,
+.statusBox {
+  padding: var(--space-4);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(253, 250, 243, 0.9);
+}
+
+.cardTitle {
+  margin: 0 0 var(--space-2);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.checkList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.padSub {
+  margin: 0 0 var(--space-3);
+  font-size: 14px;
+  color: var(--sub-text);
+}
+
+.pinReadout {
+  margin: var(--space-3) 0 0;
+  font-size: 14px;
+  color: var(--sub-text);
+}
+
+.pinReadout strong {
+  color: var(--ink);
+}
+
+.cardText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.statusLead {
+  margin: 0 0 var(--space-3);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.stepList {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+@media (max-width: 820px) {
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .quickLinks {
+    width: 100%;
+  }
+
+  .primaryLink,
+  .secondaryLink {
+    flex: 1 1 auto;
+  }
+
+  .stickerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .stickerImg {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stickerCard,
+  .stickerImgBounce {
+    transition: none;
+    animation: none;
+  }
+
+  .stickerCard:hover {
+    transform: none;
+  }
+}

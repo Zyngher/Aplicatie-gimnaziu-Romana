@@ -4,6 +4,36 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'firebase-firestore',
+              test: /node_modules[\\/](@firebase[\\/]firestore|firebase[\\/]firestore)/,
+              priority: 30,
+            },
+            {
+              name: 'firebase-core',
+              test: /node_modules[\\/](@firebase|firebase)/,
+              priority: 20,
+            },
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom|scheduler)/,
+              priority: 15,
+            },
+            {
+              name: 'content-data',
+              test: /[\\/]src[\\/]content[\\/]/,
+              priority: 10,
+            },
+          ],
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.ts'],

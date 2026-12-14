@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "set-09-cai-ceai-deal-cam-car",
   "order": 9,
-  "characterId": null,
+  "characterId": "char-roata",
   "title": "Cai / C-ai, Ceai / Ce-ai, Deal / De-al, Cam / C-am, Car / C-ar",
   "pairs": [
     {

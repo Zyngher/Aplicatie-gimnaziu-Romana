@@ -234,3 +234,24 @@ describe('ExerciseScreen — index de exercitiu invalid', () => {
     spy.mockRestore();
   });
 });
+
+describe('ExerciseScreen — sticker de reacție din desenele elevilor', () => {
+  it('afiseaza stickerul de reactie langa Corect! cand setul are personaj asociat', async () => {
+    const user = userEvent.setup();
+    const set1Stack: Screen[] = [
+      { name: 'home' },
+      { name: 'ortogrameHome' },
+      { name: 'setDetail', setId: 'set-01-i-a-circumflex' },
+      { name: 'exercise', setId: 'set-01-i-a-circumflex', exerciseIndex: 0 },
+    ];
+    const { container } = render(
+      <NavigationProvider initialStack={set1Stack}>
+        <ExerciseScreen />
+      </NavigationProvider>,
+    );
+    await user.click(screen.getByRole('radio', { name: 'cuvântul' }));
+    await user.click(screen.getByRole('button', { name: /^verifică$/i }));
+    const sticker = container.querySelector('img[src="/mascots/frogo-gnom-celebrate.png"]');
+    expect(sticker).not.toBeNull();
+  });
+});

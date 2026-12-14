@@ -1,8 +1,9 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 import { loadProgress, buildProgressKey, markExerciseCompleted, markOpenTextSelfCheck } from './lib/progress';
+import * as contentLoader from './lib/content-loader';
 import { getManifest, getSetById } from './lib/content-loader';
 import { getTopicById } from './lib/synant-content-loader';
 
@@ -107,15 +108,10 @@ describe('App — flux complet capăt-la-capăt, Sinonime și Antonime (fix fina
 
     // TopicDetail
     expect(screen.getByText(topic.title)).toBeInTheDocument();
-    // ex-topic01-mcq-01 e primul exercitiu din topic-01-vremea-vesela: "Ghidat — Alege forma
-    // corectă." — text unic pe acest ecran (ex-topic01-mcq-02 a fost rescris, vezi fix-ul pentru
-    // finding 2 din review-ul final, la "Alege răspunsul corect.", deci nu mai coincide).
-    await user.click(screen.getByRole('button', { name: /ghidat — alege forma corectă\./i }));
+    await user.click(screen.getByRole('button', { name: /ghidat — alege cuvântul cu înțeles asemănător\./i }));
 
-    // SynAntExerciseScreen — răspunde corect
-    // ex-topic01-mcq-01: „Copilul era ___ că a luat cea mai mare notă la test.” — „vesel”
-    // (index 0) e forma corectă.
-    await user.click(screen.getByRole('radio', { name: 'vesel' }));
+    // SynAntExerciseScreen — răspunde corect (ex-topic01-mcq-01: „senin” -> „limpede”)
+    await user.click(screen.getByRole('radio', { name: 'limpede' }));
     await user.click(screen.getByRole('button', { name: /^verifică$/i }));
     expect(screen.getByText(/corect!/i)).toBeInTheDocument();
 
@@ -136,5 +132,25 @@ describe('App — flux complet capăt-la-capăt, Sinonime și Antonime (fix fina
     expect(store['sinonime-antonime:topic-01-vremea-vesela'].completedExerciseIds).toContain(
       'ex-topic01-mcq-01',
     );
+  });
+});
+
+describe('App — protecție ErrorBoundary', () => {
+  it('prinde o eroare de randare în Router și afișează ecranul de recuperare', async () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    let manifestSpy: ReturnType<typeof vi.spyOn> | undefined;
+    try {
+      const user = userEvent.setup();
+      render(<App />);
+      manifestSpy = vi.spyOn(contentLoader, 'getManifest').mockImplementation(() => {
+        throw new Error('boom');
+      });
+      await user.click(screen.getByRole('button', { name: /ortograme —/i }));
+      expect(screen.getByRole('alert')).toBeInTheDocument();
+      expect(screen.getByText(/ceva n-a mers/i)).toBeInTheDocument();
+    } finally {
+      manifestSpy?.mockRestore();
+      consoleSpy.mockRestore();
+    }
   });
 });

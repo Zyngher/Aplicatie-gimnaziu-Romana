@@ -41,4 +41,21 @@ describe('Ordering', () => {
     const [firstItem] = container.querySelectorAll('li');
     expect(firstItem).toHaveClass(styles.item);
   });
+
+  it('butoanele de reordonare se dezactiveaza dupa trimitere', async () => {
+    const user = userEvent.setup();
+    render(<Ordering exercise={exercise} onSubmit={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: /verifică/i }));
+    for (const btn of screen.getAllByRole('button', { name: /mută în (sus|jos)/i })) {
+      expect(btn).toBeDisabled();
+    }
+  });
+
+  it('dezactiveaza butonul sus pe primul element si jos pe ultimul element', () => {
+    render(<Ordering exercise={exercise} onSubmit={vi.fn()} />);
+    expect(screen.getByRole('button', { name: 'Mută în sus: s-a' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Mută în jos: deja' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Mută în jos: s-a' })).not.toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Mută în sus: deja' })).not.toBeDisabled();
+  });
 });

@@ -4,7 +4,7 @@
 
 .progress {
   composes: eyebrow from global;
-  color: var(--sub);
+  color: var(--sub-text);
   margin: var(--space-4) 0 var(--space-3);
 }
 
@@ -60,29 +60,156 @@
   margin-bottom: var(--space-4);
 }
 
-/* Desktop: pagina de caiet + mascota-companion se centreaza ca O SINGURA unitate. Pagina ramane
-   coloana plafonata si centrata (content-column), cu mascota lipita de marginea ei dreapta; pagina
-   se deplaseaza vizual spre stanga cu jumatate din "amprenta" mascotei (spatiu + latime), ca grupul
-   intreg sa aiba margini egale stanga/dreapta la orice latime de ecran.
-   Inainte (bug gasit 2026-09-30): mascota era la calc(50% + 300px), iar DOAR pagina era centrata —
-   grupul ramanea decalat spre stanga, cu tot surplusul de gol in dreapta (vizibil pe monitoare
-   late), iar la ~768px mascota iesea partial din ecran.
-   --companion-width trebuie sa ramana egal cu latimea .companion din MascotMoment.module.css.
-   Deplasarea foloseste "left" (position: relative), NU "transform": transform ar crea un context
-   de stivuire nou pe pagina, iar video-ul mascotei (mix-blend-mode: multiply) n-ar mai putea sa
-   se amestece cu fundalul bej din spate — apare un dreptunghi alb vizibil in jurul Matildei. */
+.exerciseLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+/* Desktop: pagina de caiet e acum lata (1600px) peste fundal ilustrat, deci Matilda sta IN
+   INTERIORUL foii crem (coloana din dreapta), ca mix-blend-mode: multiply sa se amestece curat
+   cu hartia --paper si sa nu se suprapuna peste obiectele de pe birou. Fara "transform" aici! */
 @media (min-width: 768px) {
-  .screen {
-    --companion-gap: var(--space-6);
-    --companion-width: 120px;
-    position: relative;
-    left: calc(-0.5 * (var(--companion-gap) + var(--companion-width)));
+  .exerciseLayout {
+    grid-template-columns: minmax(0, 1fr) 170px;
+    gap: clamp(28px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .exerciseContent {
+    order: 1;
+    max-width: 820px;
   }
 
   .mascotSlot {
-    position: absolute;
-    top: var(--space-6);
-    left: calc(100% + var(--companion-gap));
+    order: 2;
     margin-bottom: 0;
+    justify-self: end;
+  }
+}
+
+@keyframes stickerCheer {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg) translateY(8px);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.2) rotate(6deg) translateY(-8px);
+  }
+  72% {
+    transform: scale(0.95) rotate(-4deg) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes stickerBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes sparklePop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+.reactionWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 4px;
+}
+
+.reactionSparkle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f5cf5a;
+  box-shadow: 0 0 0 1px rgba(194, 59, 51, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  animation: sparklePop 0.75s ease-out 0.1s forwards;
+}
+
+.sparkleTopLeft {
+  top: 0;
+  left: 0;
+}
+
+.sparkleTopRight {
+  top: 2px;
+  right: 0;
+  background: #7ec8e3;
+  animation-delay: 0.18s;
+}
+
+.sparkleBottomLeft {
+  bottom: 2px;
+  left: 2px;
+  background: #2e7d6b;
+  animation-delay: 0.24s;
+}
+
+.sparkleBottomRight {
+  bottom: 0;
+  right: 2px;
+  background: #c23b33;
+  animation-delay: 0.14s;
+}
+
+.reactionSticker {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+  animation:
+    stickerCheer 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+    stickerBob 2.2s ease-in-out 0.6s infinite;
+}
+
+.lastStepHint {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-speech);
+  font-size: 21px;
+  color: var(--accent-pen);
+}
+
+@media (max-width: 599px) {
+  .reactionSticker {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactionSticker,
+  .reactionSparkle {
+    animation: none;
+  }
+
+  .reactionSparkle {
+    opacity: 0;
   }
 }

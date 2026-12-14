@@ -1,3 +1,7 @@
 .button {
   composes: action-button from global;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
 }

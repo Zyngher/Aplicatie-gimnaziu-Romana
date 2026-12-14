@@ -12,13 +12,13 @@ describe('synant-content-loader', () => {
   it('getTopicById returnează tema autorată cu toate cuvintele-cheie și exercițiile', () => {
     const topic = getTopicById('topic-01-vremea-vesela');
     expect(topic.focusWords).toHaveLength(2);
-    expect(topic.exercises).toHaveLength(6);
+    expect(topic.exercises).toHaveLength(7);
   });
 
   it('getTopicById gaseste si a doua tema', () => {
     const topic = getTopicById('topic-02-zi-si-noapte');
     expect(topic.relation).toBe('antonym');
-    expect(topic.exercises).toHaveLength(6);
+    expect(topic.exercises).toHaveLength(7);
   });
 
   it('getTopicById aruncă eroare pentru un id complet inexistent', () => {

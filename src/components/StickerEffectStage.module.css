@@ -1,0 +1,994 @@
+.stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  overflow: visible;
+}
+
+.stageHero {
+  --spread-scale: 1;
+  width: 240px;
+  height: 240px;
+  margin: var(--space-2) 0 var(--space-1);
+}
+
+.stageCard {
+  --spread-scale: 0.56;
+  width: 156px;
+  height: 156px;
+  margin: var(--space-1) auto;
+}
+
+.stageEmote {
+  --spread-scale: 0.68;
+  width: 144px;
+  height: 144px;
+}
+
+.stageInteractive {
+  cursor: pointer;
+}
+
+.stageInteractive:hover .stickerImg {
+  filter: drop-shadow(0 8px 14px rgba(36, 31, 26, 0.16));
+}
+
+.stickerImg {
+  position: relative;
+  z-index: 2;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.dragonRig {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dragonBreath {
+  position: absolute;
+  right: 73%;
+  top: 14%;
+  width: 92%;
+  height: 50%;
+  transform-origin: 96% 50%;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(255, 115, 29, 0.72));
+  animation: dragonBreathBlast 2.6s ease-in-out infinite;
+}
+
+.flameOuter {
+  transform-origin: 144px 42px;
+  animation: flameOuterFlicker 0.34s ease-in-out infinite alternate;
+}
+
+.flameMid {
+  transform-origin: 144px 42px;
+  animation: flameMidFlicker 0.24s ease-in-out infinite alternate;
+}
+
+.flameCore {
+  transform-origin: 144px 42px;
+  animation: flameCoreFlicker 0.18s ease-in-out infinite alternate;
+}
+
+.flameSparks {
+  transform-origin: 144px 42px;
+  animation: flameSparksShoot 0.42s ease-out infinite;
+}
+
+.stageHero .stickerImg {
+  width: 168px;
+  height: 168px;
+}
+
+.stageCard .stickerImg {
+  width: 108px;
+  height: 108px;
+}
+
+.stageEmote .stickerImg {
+  width: 104px;
+  height: 104px;
+}
+
+/* ==================== UNIQUE LIGHT LAYERS & ACCENTS ==================== */
+.lightLayer,
+.lightAccent {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stageCard .lightLayer,
+.stageCard .lightAccent,
+.stageEmote .lightLayer,
+.stageEmote .lightAccent {
+  inset: -14px;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes auroraPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes fireSurge {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85) translateY(8px);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.16) translateY(-10px);
+  }
+}
+
+@keyframes radarExpand {
+  0% {
+    opacity: 0.92;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes spotLeft {
+  0%,
+  100% {
+    transform: rotate(-28deg);
+    opacity: 0.78;
+  }
+  50% {
+    transform: rotate(10deg);
+    opacity: 1;
+  }
+}
+
+@keyframes spotRight {
+  0%,
+  100% {
+    transform: rotate(28deg);
+    opacity: 0.78;
+  }
+  50% {
+    transform: rotate(-10deg);
+    opacity: 1;
+  }
+}
+
+@keyframes scannerSweep {
+  0%,
+  100% {
+    transform: translateY(-52px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(52px);
+    opacity: 1;
+  }
+}
+
+/* 1. Frogo-Gnom: halou padure + inel magic */
+.light_frogo {
+  background: radial-gradient(
+    circle,
+    var(--glow-primary) 0%,
+    var(--glow-secondary) 38%,
+    transparent 70%
+  );
+  animation: auroraPulse 2.4s ease-in-out infinite;
+}
+
+.accent_frogo {
+  inset: 6px;
+  border: 2px dashed rgba(116, 204, 78, 0.55);
+  animation: spinSlow 14s linear infinite;
+}
+
+/* 2. Pepenele Vesel: raze coral-menta + flash suculent */
+.light_pepene {
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 93, 108, 0.28) 0deg 30deg,
+    rgba(57, 185, 130, 0.22) 30deg 60deg,
+    rgba(255, 93, 108, 0.28) 60deg 90deg,
+    rgba(57, 185, 130, 0.22) 90deg 120deg,
+    rgba(255, 93, 108, 0.28) 120deg 150deg,
+    rgba(57, 185, 130, 0.22) 150deg 180deg,
+    rgba(255, 93, 108, 0.28) 180deg 210deg,
+    rgba(57, 185, 130, 0.22) 210deg 240deg,
+    rgba(255, 93, 108, 0.28) 240deg 270deg,
+    rgba(57, 185, 130, 0.22) 270deg 300deg,
+    rgba(255, 93, 108, 0.28) 300deg 330deg,
+    rgba(57, 185, 130, 0.22) 330deg 360deg
+  );
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 20%, transparent 68%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 20%, transparent 68%);
+  animation: spinSlow 14s linear infinite;
+}
+
+.accent_pepene {
+  background: radial-gradient(circle, var(--glow-primary) 0%, transparent 60%);
+  animation: auroraPulse 2.3s ease-in-out infinite;
+}
+
+/* 3. Catelul cu Coif: raze calde de petrecere */
+.light_catel {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(245, 207, 90, 0.4) 0deg 14deg,
+    rgba(126, 200, 227, 0.12) 14deg 28deg
+  );
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 22%, transparent 68%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 22%, transparent 68%);
+  animation: spinSlow 12s linear infinite;
+}
+
+.accent_catel {
+  background: radial-gradient(circle, var(--glow-primary) 0%, transparent 64%);
+  animation: auroraPulse 1.9s ease-in-out infinite;
+}
+
+/* 4. Catelul Acrobat: doua reflectoare aurii incrucisate + scena */
+.light_catel-spagat {
+  background: radial-gradient(circle, rgba(245, 207, 90, 0.3) 0%, transparent 66%);
+}
+
+.light_catel-spagat::before,
+.light_catel-spagat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -18deg at 50% 6%,
+    rgba(245, 207, 90, 0.56) 0deg 36deg,
+    transparent 36deg 360deg
+  );
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.96) 28%, transparent 72%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.96) 28%, transparent 72%);
+}
+
+.light_catel-spagat::before {
+  transform-origin: 32% 8%;
+  animation: spotLeft 2.1s ease-in-out infinite;
+}
+
+.light_catel-spagat::after {
+  transform-origin: 68% 8%;
+  animation: spotRight 2.1s ease-in-out infinite;
+}
+
+.accent_catel-spagat {
+  background: radial-gradient(ellipse at 50% 82%, rgba(245, 207, 90, 0.52) 0%, transparent 56%);
+  animation: auroraPulse 2.8s ease-in-out infinite;
+}
+
+/* 5. Bratele Robotice: 3 unde radar cyan concentrice */
+.light_brate-robotice {
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.32) 0%, transparent 64%);
+}
+
+.light_brate-robotice::before,
+.light_brate-robotice::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(34, 211, 238, 0.85);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
+  animation: radarExpand 2.1s ease-out infinite;
+}
+
+.light_brate-robotice::after {
+  animation-delay: 0.7s;
+}
+
+.accent_brate-robotice {
+  inset: 14px;
+  border: 2px dashed rgba(56, 189, 248, 0.75);
+  animation: radarExpand 2.1s ease-out 1.4s infinite;
+}
+
+/* 6. Dragonul: valvataie de jar + unda de foc */
+.light_dragon {
+  background: radial-gradient(
+    circle,
+    var(--glow-primary) 0%,
+    var(--glow-secondary) 40%,
+    transparent 70%
+  );
+  animation: auroraPulse 1.7s ease-in-out infinite;
+}
+
+.accent_dragon {
+  background: radial-gradient(circle at 24% 44%, rgba(255, 145, 36, 0.62) 0%, rgba(194, 59, 51, 0.3) 38%, transparent 66%);
+  animation: fireSurge 2.6s ease-in-out infinite;
+}
+
+/* 7. Printesa: aura pastel violet-roz + coroana de sclipiri */
+.light_printesa {
+  background:
+    radial-gradient(circle at 46% 42%, var(--glow-primary) 0%, transparent 56%),
+    radial-gradient(circle at 56% 58%, var(--glow-secondary) 0%, transparent 68%);
+  animation: auroraPulse 2.8s ease-in-out infinite;
+}
+
+.accent_printesa {
+  inset: 4px;
+  border: 2px dotted rgba(245, 207, 90, 0.75);
+  animation: spinReverseSlow 12s linear infinite;
+}
+
+/* 8. Cosmonautul cu Con: nebuloasa + scaner + satelit pe orbita */
+.light_cosmonaut {
+  background: radial-gradient(
+    circle,
+    var(--glow-primary) 0%,
+    var(--glow-secondary) 44%,
+    transparent 70%
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 74%);
+  mask-image: radial-gradient(circle, #000 54%, transparent 74%);
+}
+
+.light_cosmonaut::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 50%;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.92) 50%,
+    transparent 100%
+  );
+  filter: blur(2px);
+  animation: scannerSweep 2.4s ease-in-out infinite;
+}
+
+.accent_cosmonaut {
+  inset: 2px;
+  border: 1.5px solid rgba(129, 140, 248, 0.45);
+  animation: spinSlow 4.2s linear infinite;
+}
+
+.accent_cosmonaut::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 10px #22d3ee;
+}
+
+/* 9. Roata Norocoasa: inel turbo luminos + contra-rază */
+.light_roata {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(245, 207, 90, 0.5) 0deg 10deg,
+    rgba(240, 154, 74, 0.06) 10deg 24deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 26%, rgba(0, 0, 0, 0.96) 46%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 26%, rgba(0, 0, 0, 0.96) 46%, transparent 72%);
+  animation: spinSlow 3.2s linear infinite;
+}
+
+.accent_roata {
+  inset: 2px;
+  border: 2.5px dashed rgba(245, 207, 90, 0.78);
+  animation: spinReverseSlow 3.2s linear infinite;
+}
+
+/* ==================== CONTINUOUS PARTICLE LOOPS ==================== */
+.particleLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+.particle {
+  position: absolute;
+  background: var(--p-color, #f5cf5a);
+  opacity: 0;
+}
+
+@keyframes particleFountainLoop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.35) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform:
+      translate(calc(var(--tx) * var(--spread-scale) * 0.42), calc(var(--ty) * var(--spread-scale) * 0.42))
+      scale(calc(var(--p-scale, 1) * 1.18))
+      rotate(calc(var(--rot) * 0.45));
+  }
+  70% {
+    opacity: 0.95;
+    transform:
+      translate(calc(var(--tx) * var(--spread-scale) * 0.92), calc(var(--ty) * var(--spread-scale) * 0.92 + 10px))
+      scale(var(--p-scale, 1))
+      rotate(calc(var(--rot) * 0.85));
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(calc(var(--tx) * var(--spread-scale)), calc(var(--ty) * var(--spread-scale) + 28px))
+      scale(calc(var(--p-scale, 1) * 0.55))
+      rotate(var(--rot));
+  }
+}
+
+@keyframes particleRiseLoop {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--tx) * var(--spread-scale) * 0.2), 24px) scale(0.4);
+  }
+  22% {
+    opacity: 1;
+    transform:
+      translate(calc(var(--tx) * var(--spread-scale) * 0.58), calc(var(--ty) * var(--spread-scale) * 0.38))
+      scale(calc(var(--p-scale, 1) * 1.25))
+      rotate(var(--rot));
+  }
+  80% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(calc(var(--tx) * var(--spread-scale)), calc(var(--ty) * var(--spread-scale) - 26px))
+      scale(calc(var(--p-scale, 1) * 0.6))
+      rotate(calc(var(--rot) * 1.5));
+  }
+}
+
+@keyframes particleTwinkleLoop {
+  0%,
+  100% {
+    opacity: 0;
+    transform:
+      translate(calc(var(--tx) * var(--spread-scale) * 0.45), calc(var(--ty) * var(--spread-scale) * 0.45))
+      scale(0.25)
+      rotate(0deg);
+  }
+  38% {
+    opacity: 1;
+    transform:
+      translate(calc(var(--tx) * var(--spread-scale) * 0.85), calc(var(--ty) * var(--spread-scale) * 0.85))
+      scale(calc(var(--p-scale, 1) * 1.3))
+      rotate(25deg);
+  }
+  72% {
+    opacity: 0.9;
+    transform:
+      translate(calc(var(--tx) * var(--spread-scale)), calc(var(--ty) * var(--spread-scale)))
+      scale(calc(var(--p-scale, 1) * 0.85))
+      rotate(-15deg);
+  }
+}
+
+@keyframes particleOrbitSparkLoop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform:
+      translate(calc(var(--tx) * var(--spread-scale) * 0.55), calc(var(--ty) * var(--spread-scale) * 0.55))
+      scale(calc(var(--p-scale, 1) * 1.25))
+      rotate(calc(var(--rot) * 0.6));
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(calc(var(--tx) * var(--spread-scale)), calc(var(--ty) * var(--spread-scale)))
+      scale(0.4)
+      rotate(var(--rot));
+  }
+}
+
+.physics_fountain {
+  animation: particleFountainLoop 2.1s cubic-bezier(0.18, 0.84, 0.34, 1) calc(-1 * var(--delay, 0ms)) infinite;
+}
+
+.physics_rise {
+  animation: particleRiseLoop 2.2s ease-out calc(-1 * var(--delay, 0ms)) infinite;
+}
+
+.physics_twinkle {
+  animation: particleTwinkleLoop 2.2s ease-in-out calc(-1 * var(--delay, 0ms)) infinite;
+}
+
+.physics_orbitSpark {
+  animation: particleOrbitSparkLoop 1.95s ease-out calc(-1 * var(--delay, 0ms)) infinite;
+}
+
+.shape_firefly {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--p-color, #9cf152);
+}
+
+.shape_droplet {
+  width: 10px;
+  height: 14px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+}
+
+.shape_ribbon {
+  width: 8px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+.shape_star {
+  width: 14px;
+  height: 14px;
+  clip-path: polygon(
+    50% 0%,
+    63% 35%,
+    100% 38%,
+    72% 61%,
+    81% 98%,
+    50% 78%,
+    19% 98%,
+    28% 61%,
+    0% 38%,
+    37% 35%
+  );
+}
+
+.shape_spark {
+  width: 12px;
+  height: 12px;
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+}
+
+.shape_ember {
+  width: 9px;
+  height: 14px;
+  border-radius: 50% 50% 50% 15%;
+  box-shadow: 0 0 9px var(--p-color, #ff7a2f);
+}
+
+.shape_diamond {
+  width: 14px;
+  height: 14px;
+  clip-path: polygon(50% 0%, 72% 50%, 50% 100%, 28% 50%);
+}
+
+.shape_galaxy {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--p-color, #60a5fa);
+}
+
+.shape_streak {
+  width: 18px;
+  height: 5px;
+  border-radius: 999px;
+}
+
+/* ==================== 9 UNMISTAKABLE CHARACTER MOTIONS ==================== */
+
+/* 1. Frogo-Gnom: deep squash crouch -> high vertical frog leap -> squishy landing */
+@keyframes frogLeapCycle {
+  0%,
+  100% {
+    transform: translateY(4px) scale(1, 1);
+  }
+  18% {
+    transform: translateY(10px) scale(1.2, 0.75);
+  }
+  44% {
+    transform: translateY(-34px) scale(0.88, 1.16);
+  }
+  68% {
+    transform: translateY(6px) scale(1.12, 0.86);
+  }
+  84% {
+    transform: translateY(-4px) scale(0.98, 1.03);
+  }
+}
+
+.motion_frogo {
+  transform-origin: 50% 90%;
+  animation: frogLeapCycle 2.1s ease-in-out infinite;
+}
+
+/* 2. Pepenele Vesel: wide curved-rind roly-poly rocking */
+@keyframes sliceRolyPoly {
+  0%,
+  100% {
+    transform: rotate(-20deg) translateX(-6px);
+  }
+  25% {
+    transform: rotate(0deg) translateY(-10px) scale(1.06);
+  }
+  50% {
+    transform: rotate(20deg) translateX(6px);
+  }
+  75% {
+    transform: rotate(0deg) translateY(-8px) scale(1.05);
+  }
+}
+
+.motion_pepene {
+  transform-origin: 50% 88%;
+  animation: sliceRolyPoly 2.3s ease-in-out infinite;
+}
+
+/* 3. Catelul cu Coif: playful puppy zoomie hops left & right */
+@keyframes puppyZoomieHops {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(-12px, -22px) rotate(-12deg) scale(1.06);
+  }
+  40% {
+    transform: translate(-4px, 2px) rotate(-3deg);
+  }
+  60% {
+    transform: translate(12px, -22px) rotate(12deg) scale(1.06);
+  }
+  80% {
+    transform: translate(4px, 2px) rotate(3deg);
+  }
+}
+
+.motion_catel {
+  animation: puppyZoomieHops 1.9s ease-in-out infinite;
+}
+
+/* 4. Catelul Acrobat: full 360° somersault flip + splits bounce */
+@keyframes acrobatSomersault {
+  0%,
+  10% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+  20% {
+    transform: translateY(6px) rotate(0deg) scale(1.12, 0.86);
+  }
+  52% {
+    transform: translateY(-30px) rotate(360deg) scale(1.05, 1.05);
+  }
+  72% {
+    transform: translateY(6px) rotate(360deg) scale(1.18, 0.84);
+  }
+  88%,
+  100% {
+    transform: translateY(0) rotate(360deg) scale(1, 1);
+  }
+}
+
+.motion_catel-spagat {
+  animation: acrobatSomersault 2.8s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+}
+
+/* 5. Bratele Robotice: smooth hydraulic servo glide */
+@keyframes robotMechFlex {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) rotate(-8deg) scale(1.05, 1.02);
+  }
+  50% {
+    transform: translateY(-15px) rotate(8deg) scale(1.09, 1.04);
+  }
+  75% {
+    transform: translateY(-6px) rotate(-3deg) scale(1.04, 1);
+  }
+}
+
+.motion_brate-robotice {
+  animation: robotMechFlex 2.6s cubic-bezier(0.42, 0, 0.25, 1) infinite;
+}
+
+/* 6. Dragonul: inhale pull-back -> fiery forward blast -> smooth glide */
+@keyframes dragonFieryFlight {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  18% {
+    transform: translate(11px, -5px) rotate(9deg) scale(0.96);
+  }
+  34% {
+    transform: translate(-10px, -16px) rotate(-7deg) scale(1.1);
+  }
+  60% {
+    transform: translate(-13px, -19px) rotate(-9deg) scale(1.13);
+  }
+  80% {
+    transform: translate(-3px, -5px) rotate(2deg) scale(1.03);
+  }
+}
+
+@keyframes dragonBreathBlast {
+  0%,
+  18% {
+    opacity: 0;
+    transform: scaleX(0.08) scaleY(0.35);
+  }
+  26% {
+    opacity: 0.96;
+    transform: scaleX(0.72) scaleY(0.84);
+  }
+  36% {
+    opacity: 1;
+    transform: scaleX(1.14) scaleY(1.06);
+  }
+  48% {
+    opacity: 1;
+    transform: scaleX(0.96) scaleY(0.94);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleX(1.16) scaleY(1.1);
+  }
+  72% {
+    opacity: 0.5;
+    transform: scaleX(0.45) scaleY(0.65);
+  }
+  82%,
+  100% {
+    opacity: 0;
+    transform: scaleX(0.1) scaleY(0.38);
+  }
+}
+
+@keyframes flameOuterFlicker {
+  from {
+    transform: scaleY(0.92) skewY(-3deg);
+  }
+  to {
+    transform: scaleY(1.08) skewY(3deg);
+  }
+}
+
+@keyframes flameMidFlicker {
+  from {
+    transform: scaleX(0.94) scaleY(0.9);
+  }
+  to {
+    transform: scaleX(1.08) scaleY(1.1);
+  }
+}
+
+@keyframes flameCoreFlicker {
+  from {
+    opacity: 0.88;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes flameSparksShoot {
+  0% {
+    opacity: 0.95;
+    transform: translateX(6px) scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-16px) scale(1.15);
+  }
+}
+
+.motion_dragon {
+  animation: dragonFieryFlight 2.6s ease-in-out infinite;
+}
+
+/* 7. Printesa: 3D music-box waltz twirl + royal curtsy */
+@keyframes princessWaltzTwirl {
+  0%,
+  15% {
+    transform: perspective(420px) rotateY(0deg) translateY(0) rotate(0deg);
+  }
+  55% {
+    transform: perspective(420px) rotateY(360deg) translateY(-14px) rotate(-4deg);
+  }
+  78% {
+    transform: perspective(420px) rotateY(360deg) translateY(8px) scale(1.04, 0.92) rotate(7deg);
+  }
+  92%,
+  100% {
+    transform: perspective(420px) rotateY(360deg) translateY(0) rotate(0deg);
+  }
+}
+
+.motion_printesa {
+  transform-origin: 50% 80%;
+  animation: princessWaltzTwirl 3.4s ease-in-out infinite;
+}
+
+/* 8. Cosmonautul cu Con: wide weightless zero-gravity tumbling orbit */
+@keyframes cosmonautZeroGOrbit {
+  0%,
+  100% {
+    transform: translate(-12px, -6px) rotate(-16deg) scale(1);
+  }
+  33% {
+    transform: translate(8px, -24px) rotate(12deg) scale(1.06);
+  }
+  66% {
+    transform: translate(14px, 4px) rotate(22deg) scale(0.96);
+  }
+}
+
+.motion_cosmonaut {
+  animation: cosmonautZeroGOrbit 3.6s ease-in-out infinite;
+}
+
+/* 9. Roata Norocoasa: blazing 1080° turbo spin-to-win with elastic recoil */
+@keyframes wheelTurboSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  55% {
+    transform: rotate(1098deg) scale(1.1);
+  }
+  72% {
+    transform: rotate(1070deg) scale(0.97);
+  }
+  84%,
+  100% {
+    transform: rotate(1080deg) scale(1);
+  }
+}
+
+.motion_roata {
+  animation: wheelTurboSpin 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (max-width: 599px) {
+  .stageHero {
+    --spread-scale: 0.82;
+    width: 200px;
+    height: 200px;
+  }
+
+  .dragonRig {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dragonBreath {
+  position: absolute;
+  right: 73%;
+  top: 14%;
+  width: 92%;
+  height: 50%;
+  transform-origin: 96% 50%;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(255, 115, 29, 0.72));
+  animation: dragonBreathBlast 2.6s ease-in-out infinite;
+}
+
+.flameOuter {
+  transform-origin: 144px 42px;
+  animation: flameOuterFlicker 0.34s ease-in-out infinite alternate;
+}
+
+.flameMid {
+  transform-origin: 144px 42px;
+  animation: flameMidFlicker 0.24s ease-in-out infinite alternate;
+}
+
+.flameCore {
+  transform-origin: 144px 42px;
+  animation: flameCoreFlicker 0.18s ease-in-out infinite alternate;
+}
+
+.flameSparks {
+  transform-origin: 144px 42px;
+  animation: flameSparksShoot 0.42s ease-out infinite;
+}
+
+.stageHero .stickerImg {
+    width: 138px;
+    height: 138px;
+  }
+
+  .stageHero .lightLayer,
+  .stageHero .lightAccent {
+    inset: -16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightLayer,
+  .lightLayer::before,
+  .lightLayer::after,
+  .lightAccent,
+  .lightAccent::after,
+  .stickerImg,
+  .dragonRig,
+  .dragonBreath,
+  .flameOuter,
+  .flameMid,
+  .flameCore,
+  .flameSparks {
+    animation: none;
+  }
+
+  .dragonBreath {
+    opacity: 0;
+  }
+
+  .particle {
+    animation: none;
+    opacity: 0;
+  }
+}

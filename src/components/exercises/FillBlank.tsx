@@ -30,7 +30,7 @@ export function FillBlank({ exercise, onSubmit }: Props) {
       <p className={styles.text}>{exercise.response.text}</p>
       <label className={styles.label}>
         Răspunsul tău
-        <input className={styles.input} value={value} onChange={(e) => setValue(e.target.value)} />
+        <input className={styles.input} value={value} onChange={(e) => setValue(e.target.value)} disabled={submitted} />
       </label>
       <MarkerButton
         color="var(--marker-ortograme)"

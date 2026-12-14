@@ -47,4 +47,13 @@ describe('OpenText', () => {
     render(<OpenText exercise={exercise} onSubmit={vi.fn()} />);
     expect(screen.getByRole('textbox')).toHaveClass(styles.textarea);
   });
+
+  it('zona de raspuns se dezactiveaza dupa auto-evaluare', async () => {
+    const user = userEvent.setup();
+    render(<OpenText exercise={exercise} onSubmit={vi.fn()} />);
+    await user.type(screen.getByRole('textbox'), 'Raspunsul meu.');
+    await user.click(screen.getByRole('button', { name: /arată răspunsul model/i }));
+    await user.click(screen.getByRole('button', { name: /am reușit/i }));
+    expect(screen.getByRole('textbox')).toBeDisabled();
+  });
 });

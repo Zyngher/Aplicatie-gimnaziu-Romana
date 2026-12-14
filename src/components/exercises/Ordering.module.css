@@ -5,7 +5,7 @@
 
 .list {
   list-style: none;
-  margin: 0;
+  margin: 0 0 var(--space-4);
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -21,4 +21,14 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: var(--space-2) var(--space-3);
+}
+
+.controls {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.moveButton {
+  composes: action-button-secondary from global;
 }

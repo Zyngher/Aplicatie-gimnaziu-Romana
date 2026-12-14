@@ -46,4 +46,16 @@ describe('ErrorCorrection', () => {
     const [firstToken] = screen.getAllByRole('button', { name: exercise.response.tokens[0] });
     expect(firstToken).toHaveClass(styles.token);
   });
+
+  it('tokenurile si campul de corectie se dezactiveaza dupa trimitere', async () => {
+    const user = userEvent.setup();
+    render(<ErrorCorrection exercise={exercise} onSubmit={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: 's-a' }));
+    await user.type(screen.getByRole('textbox'), 'sa');
+    await user.click(screen.getByRole('button', { name: /verifică/i }));
+    for (const token of exercise.response.tokens) {
+      expect(screen.getByRole('button', { name: token })).toBeDisabled();
+    }
+    expect(screen.getByRole('textbox')).toBeDisabled();
+  });
 });

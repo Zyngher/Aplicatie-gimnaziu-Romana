@@ -1,17 +1,12 @@
 import { useState } from 'react';
-import { getSetById } from '../../lib/content-loader';
+import { getCharacterById, getSetById } from '../../lib/content-loader';
 import { buildProgressKey, markExerciseCompleted, markOpenTextSelfCheck } from '../../lib/progress';
 import { getCorrectAnswerText } from '../../lib/correctAnswer';
 import { useNavigation } from '../../lib/navigation';
 import { HomeButton } from '../HomeButton';
 import { MarkerButton } from '../MarkerButton';
 import { MascotMoment } from '../MascotMoment';
-import { MultipleChoice } from '../exercises/MultipleChoice';
-import { FillBlank } from '../exercises/FillBlank';
-import { WordBank } from '../exercises/WordBank';
-import { Ordering } from '../exercises/Ordering';
-import { ErrorCorrection } from '../exercises/ErrorCorrection';
-import { OpenText } from '../exercises/OpenText';
+import { ExerciseRenderer } from '../exercises/ExerciseRenderer';
 import styles from './ExerciseScreen.module.css';
 
 const UNIT_ID = 'ortograme';
@@ -54,6 +49,8 @@ export function ExerciseScreen() {
 
   const correctAnswerText = getCorrectAnswerText(exercise);
   const exerciseKey = `${exercise.id}-${attempt}`;
+  const character = getCharacterById(set.characterId);
+  const reactionStickerSrc = character ? (character.celebrationAsset ?? character.avatarAsset) : null;
 
   return (
     <div className={styles.screen}>
@@ -61,54 +58,55 @@ export function ExerciseScreen() {
         ← Înapoi
       </button>
       <HomeButton />
-      <div className={styles.mascotSlot}>
-        <MascotMoment variant={feedback === 'correct' ? 'ras' : 'idle'} size="companion" />
-      </div>
-      <p className={styles.progress}>
-        Exercițiul {exerciseIndex + 1} din {set.exercises.length}
-      </p>
-      {exercise.responseMode === 'multipleChoice' && (
-        <MultipleChoice key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {exercise.responseMode === 'fillBlank' && (
-        <FillBlank key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {exercise.responseMode === 'wordBank' && (
-        <WordBank key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {exercise.responseMode === 'ordering' && (
-        <Ordering key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {exercise.responseMode === 'errorCorrection' && (
-        <ErrorCorrection key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {exercise.responseMode === 'openText' && (
-        <OpenText key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {feedback !== null && (
-        <div>
-          <p className={feedback === 'correct' ? styles.feedbackCorrect : styles.feedbackIncorrect}>
-            {feedback === 'correct'
-              ? 'Corect!'
-              : 'Nu-i nimic! Mai încearcă o dată, sau treci mai departe.'}
-          </p>
-          {feedback === 'incorrect' && correctAnswerText && (
-            <p className={styles.correctAnswerHint}>{correctAnswerText}</p>
-          )}
-          {feedback === 'incorrect' && (
-            <button type="button" className={styles.retryButton} onClick={handleRetry}>
-              Încearcă din nou
-            </button>
-          )}
-          <MarkerButton
-            color="var(--marker-ortograme)"
-            className={styles.continueButton}
-            onClick={handleContinue}
-          >
-            Continuă
-          </MarkerButton>
+      <div className={styles.exerciseLayout}>
+        <div className={styles.mascotSlot}>
+          <MascotMoment variant={feedback === 'correct' ? 'ras' : 'idle'} size="companion" />
         </div>
-      )}
+        <div className={styles.exerciseContent}>
+          <p className={styles.progress}>
+            Exercițiul {exerciseIndex + 1} din {set.exercises.length}
+          </p>
+          <ExerciseRenderer key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
+          {feedback !== null && (
+            <div>
+              <p className={feedback === 'correct' ? styles.feedbackCorrect : styles.feedbackIncorrect}>
+                {feedback === 'correct'
+                  ? 'Corect!'
+                  : 'Nu-i nimic! Mai încearcă o dată, sau treci mai departe.'}
+                {feedback === 'correct' && reactionStickerSrc && (
+                  <span className={styles.reactionWrap} aria-hidden="true">
+                    <span className={`${styles.reactionSparkle} ${styles.sparkleTopLeft}`} />
+                    <span className={`${styles.reactionSparkle} ${styles.sparkleTopRight}`} />
+                    <span className={`${styles.reactionSparkle} ${styles.sparkleBottomLeft}`} />
+                    <span className={`${styles.reactionSparkle} ${styles.sparkleBottomRight}`} />
+                    <img className={styles.reactionSticker} src={reactionStickerSrc} alt="" aria-hidden="true" />
+                  </span>
+                )}
+              </p>
+              {feedback === 'correct' && character && exerciseIndex === set.exercises.length - 1 && (
+                <p className={styles.lastStepHint}>
+                  Ultimul exercițiu — apasă Continuă ca să-l vezi pe {character.name}!
+                </p>
+              )}
+              {feedback === 'incorrect' && correctAnswerText && (
+                <p className={styles.correctAnswerHint}>{correctAnswerText}</p>
+              )}
+              {feedback === 'incorrect' && (
+                <button type="button" className={styles.retryButton} onClick={handleRetry}>
+                  Încearcă din nou
+                </button>
+              )}
+              <MarkerButton
+                color="var(--marker-ortograme)"
+                className={styles.continueButton}
+                onClick={handleContinue}
+              >
+                Continuă
+              </MarkerButton>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

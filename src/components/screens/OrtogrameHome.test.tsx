@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NavigationProvider, useNavigation } from '../../lib/navigation';
 import { markExerciseCompleted, markOpenTextSelfCheck, buildProgressKey } from '../../lib/progress';
@@ -93,12 +93,9 @@ describe('OrtogrameHome — mod traseu (implicit)', () => {
     }
   });
 
-  it('fix #4: daca avatarul mascotei nu se incarca, arata un fallback cu initialele, nu o imagine spartă', () => {
+  it('nu afiseaza avatare/desene pe cardurile seturilor (aliniere uniforma)', () => {
     render(<NavigationProvider><OrtogrameHome /></NavigationProvider>);
-    const img = screen.getByAltText('Mira');
-    fireEvent.error(img);
-    expect(screen.queryByAltText('Mira')).not.toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Mira' })).toHaveTextContent('MI');
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
   it('click pe setul autorat si deblocat navigheaza la setDetail', async () => {

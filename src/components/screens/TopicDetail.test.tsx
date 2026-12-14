@@ -20,8 +20,8 @@ describe('TopicDetail', () => {
 
   it('afiseaza cuvintele-cheie cu explicatia lor', () => {
     render(<NavigationProvider initialStack={initialStack}><TopicDetail /></NavigationProvider>);
-    expect(screen.getByText('vesel')).toBeInTheDocument();
-    expect(screen.getByText(/plin de bucurie/i)).toBeInTheDocument();
+    expect(screen.getByText('senin')).toBeInTheDocument();
+    expect(screen.getByText(/fără nori, limpede și luminos/i)).toBeInTheDocument();
   });
 
   it('etapele exercitiilor apar in romana, nu ca enum englezesc', () => {
@@ -52,17 +52,28 @@ describe('TopicDetail', () => {
   it('arata o bifa langa exercitiile deja completate', () => {
     markExerciseCompleted('sinonime-antonime:topic-01-vremea-vesela', 'ex-topic01-mcq-01');
     render(<NavigationProvider initialStack={initialStack}><TopicDetail /></NavigationProvider>);
-    const completedButtons = screen.getAllByRole('button', { name: /✓/ });
+    const completedButtons = screen.getAllByRole('button', { name: /completat/i });
     expect(completedButtons.length).toBeGreaterThanOrEqual(1);
+    const visualMark = completedButtons[0].querySelector('[aria-hidden="true"]');
+    expect(visualMark).toHaveTextContent('✓');
   });
 
-  it('lista de exercitii apare inaintea cuvintelor-cheie in DOM', () => {
+  it('pastreaza ierarhia de heading-uri h1 -> h2 (Exercitii, Ce trebuie sa stii) -> h3 in ordine DOM', () => {
     render(<NavigationProvider initialStack={initialStack}><TopicDetail /></NavigationProvider>);
+    const exercisesHeading = screen.getByRole('heading', { level: 2, name: 'Exerciții' });
+    const wordsHeading = screen.getByRole('heading', { level: 2, name: 'Ce trebuie să știi' });
     const firstExerciseButton = screen.getAllByRole('button', { name: /ghidat/i })[0];
-    const wordsHeading = screen.getByText('Ce trebuie să știi');
-    // DOCUMENT_POSITION_FOLLOWING: wordsHeading vine DUPA firstExerciseButton in document.
+    const wordHeadings = screen.getAllByRole('heading', { level: 3 });
+
+    expect(wordHeadings.length).toBeGreaterThan(0);
+    expect(
+      exercisesHeading.compareDocumentPosition(firstExerciseButton) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(
       firstExerciseButton.compareDocumentPosition(wordsHeading) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      wordsHeading.compareDocumentPosition(wordHeadings[0]) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });
 });

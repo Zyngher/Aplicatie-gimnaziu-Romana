@@ -51,4 +51,16 @@ describe('WordBank', () => {
     const [firstSelect] = screen.getAllByRole('combobox');
     expect(firstSelect).toHaveClass(styles.blank);
   });
+
+  it('selectoarele se dezactiveaza dupa trimitere', async () => {
+    const user = userEvent.setup();
+    render(<WordBank exercise={exercise} onSubmit={vi.fn()} />);
+    const selects = screen.getAllByRole('combobox');
+    await user.selectOptions(selects[0], 'wb-iau');
+    await user.selectOptions(selects[1], 'wb-sa');
+    await user.click(screen.getByRole('button', { name: /verifică/i }));
+    for (const select of selects) {
+      expect(select).toBeDisabled();
+    }
+  });
 });

@@ -58,7 +58,28 @@ describe('SetDetail', () => {
   it('arata o bifa langa exercitiile deja completate', () => {
     markExerciseCompleted('ortograme:set-06-sa-sau-ia-iau', 'ex-set06-mcq-01');
     render(<NavigationProvider initialStack={initialStack}><SetDetail /></NavigationProvider>);
-    const completedButtons = screen.getAllByRole('button', { name: /✓/ });
+    const completedButtons = screen.getAllByRole('button', { name: /completat/i });
     expect(completedButtons.length).toBeGreaterThanOrEqual(1);
+    const visualMark = completedButtons[0].querySelector('[aria-hidden="true"]');
+    expect(visualMark).toHaveTextContent('✓');
+  });
+
+  it('pastreaza ierarhia de heading-uri h1 -> h2 (Exercitii, Ce trebuie sa stii) -> h3 in ordine DOM', () => {
+    render(<NavigationProvider initialStack={initialStack}><SetDetail /></NavigationProvider>);
+    const exercisesHeading = screen.getByRole('heading', { level: 2, name: 'Exerciții' });
+    const rulesHeading = screen.getByRole('heading', { level: 2, name: 'Ce trebuie să știi' });
+    const firstExerciseButton = screen.getAllByRole('button', { name: /ghidat/i })[0];
+    const pairHeadings = screen.getAllByRole('heading', { level: 3 });
+
+    expect(pairHeadings.length).toBeGreaterThan(0);
+    expect(
+      exercisesHeading.compareDocumentPosition(firstExerciseButton) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      firstExerciseButton.compareDocumentPosition(rulesHeading) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      rulesHeading.compareDocumentPosition(pairHeadings[0]) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 });

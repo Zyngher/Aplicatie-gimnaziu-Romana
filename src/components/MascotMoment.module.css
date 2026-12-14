@@ -5,11 +5,33 @@
   border-radius: 8px;
 }
 
+@media (max-width: 479px) {
+  .companion {
+    width: 88px;
+    height: 132px;
+  }
+}
+
+@media (min-width: 768px) {
+  .companion {
+    width: 160px;
+    height: 240px;
+  }
+}
+
 .hero {
   width: 220px;
   height: 330px;
   overflow: hidden;
   margin: 0 auto;
+}
+
+@media (max-width: 479px) {
+  .hero {
+    width: 180px;
+    height: 270px;
+    max-width: 100%;
+  }
 }
 
 .video {

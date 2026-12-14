@@ -3,7 +3,7 @@
   "id": "set-11-cas-cor-dune-lei-nas",
   "order": 11,
   "characterId": null,
-  "title": "Caș / C-aș, Cor / C-or, Dune / Du-ne, Lei / Le-i, Naș / N-aș",
+  "title": "Caș / C-aș, Cor / C-or, Dune / Du-ne, Numai / Nu mai, Naș / N-aș",
   "pairs": [
     {
       "id": "og-cas-c-as",
@@ -36,13 +36,13 @@
       ]
     },
     {
-      "id": "og-lei-le-i",
-      "formA": "lei",
-      "formB": "le-i",
-      "explanation": "„Lei” e substantiv la plural — poate însemna animalul „leu” sau moneda românească. „Le-i” e pronume + verb, două cuvinte („le” și „i”) rostite împreună — arată o acțiune viitoare făcută cuiva.",
+      "id": "og-numai-nu-mai",
+      "formA": "numai",
+      "formB": "nu mai",
+      "explanation": "„Numai” (un singur cuvânt) e adverb și are sensul de „doar” — poți verifica înlocuind cu „doar”. „Nu mai” (două cuvinte) e negația „nu” + adverbul „mai” și arată că o acțiune sau o stare încetează ori nu continuă.",
       "contrastExamples": [
-        "Am văzut trei lei (animale) puternici la grădina zoologică.",
-        "Dacă le dai jucăriile înapoi, le-i (le vei) face o bucurie mare copiilor."
+        "Am numai (doar) cinci minute până pleacă autobuzul.",
+        "Nu mai (a încetat) plouă afară, așa că putem ieși în parc."
       ]
     },
     {
@@ -117,12 +117,12 @@
       "stage": "guided",
       "responseMode": "fillBlank",
       "difficulty": 1,
-      "theme": "gaming",
-      "targetIds": ["og-lei-le-i"],
+      "theme": "hobbies",
+      "targetIds": ["og-numai-nu-mai"],
       "prompt": "Completează spațiul liber cu forma corectă.",
       "response": {
-        "text": "Dacă îi ajuți cu misiunea, ___ faci o mare bucurie coechipierilor.",
-        "correctAnswers": ["le-i"]
+        "text": "Afară ___ plouă, așa că putem ieși cu bicicletele.",
+        "correctAnswers": ["nu mai"]
       }
     },
     {
@@ -166,14 +166,14 @@
       "stage": "transfer",
       "responseMode": "openText",
       "difficulty": 2,
-      "targetIds": ["og-dune-du-ne", "og-lei-le-i"],
-      "prompt": "Scrie două propoziții proprii: una cu „dune”/„du-ne”, una cu „lei”/„le-i”.",
+      "targetIds": ["og-dune-du-ne", "og-numai-nu-mai"],
+      "prompt": "Scrie două propoziții proprii: una cu „dune”/„du-ne”, una cu „numai”/„nu mai”.",
       "response": {
         "instructions": "Folosește fiecare pereche cel puțin o dată.",
-        "modelAnswer": "Am construit un castel de nisip lângă dune, pe malul mării. Dacă le dai cărțile înapoi la timp, le-i face o bucurie mare colegilor.",
+        "modelAnswer": "Am construit un castel de nisip lângă dune, pe malul mării. Numai fratele meu știe unde a ascuns telecomanda.",
         "selfCheckCriteria": [
           "Am folosit „dune”/„du-ne” corect?",
-          "Am folosit „lei”/„le-i” corect?",
+          "Am folosit „numai”/„nu mai” corect?",
           "Propozițiile au sens?"
         ]
       }

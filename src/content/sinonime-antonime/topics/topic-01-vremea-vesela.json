@@ -6,15 +6,125 @@
   "relation": "synonym",
   "title": "Vremea",
   "focusWords": [
-    { "id": "fw-vesel", "headword": "vesel", "partOfSpeech": "adjectiv", "meaningNote": "plin de bucurie" },
-    { "id": "fw-rapid", "headword": "rapid", "partOfSpeech": "adjectiv", "meaningNote": "care se mișcă repede" }
+    {
+      "id": "fw-senin",
+      "headword": "senin",
+      "partOfSpeech": "adjectiv",
+      "meaningNote": "despre cer sau vreme: fără nori, limpede și luminos"
+    },
+    {
+      "id": "fw-geros",
+      "headword": "geros",
+      "partOfSpeech": "adjectiv",
+      "meaningNote": "despre vreme sau iarnă: foarte rece, cu ger"
+    }
   ],
   "exercises": [
-    { "id": "ex-topic01-mcq-01", "stage": "guided", "responseMode": "multipleChoice", "difficulty": 1, "targetIds": ["fw-vesel"], "prompt": "Alege forma corectă.", "response": { "text": "Copilul era ___ că a luat cea mai mare notă la test.", "options": ["vesel", "trist"], "correctIndices": [0] } },
-    { "id": "ex-topic01-mcq-02", "stage": "guided", "responseMode": "multipleChoice", "difficulty": 1, "targetIds": ["fw-vesel"], "prompt": "Alege răspunsul corect.", "response": { "text": "Alege un cuvânt cu înțeles asemănător lui «vesel».", "options": ["bucuros", "trist", "obosit"], "correctIndices": [0] } },
-    { "id": "ex-topic01-fillblank-01", "stage": "guided", "responseMode": "fillBlank", "difficulty": 1, "targetIds": ["fw-rapid"], "prompt": "Completează spațiul liber.", "response": { "text": "Un alt cuvânt cu înțeles asemănător lui «rapid» este ___.", "correctAnswers": ["iute", "repede"] } },
-    { "id": "ex-topic01-wordbank-01", "stage": "guided", "responseMode": "wordBank", "difficulty": 2, "targetIds": ["fw-rapid"], "prompt": "Alege din bancă forma potrivită.", "response": { "text": "Câinele a alergat foarte {{b1}}, ca vântul.", "bank": [ {"id":"wb-iute","word":"iute"}, {"id":"wb-lent","word":"lent"} ], "blanks": [ {"marker":"b1","correctWordId":"wb-iute"} ] } },
-    { "id": "ex-topic01-error-01", "stage": "independent", "responseMode": "errorCorrection", "difficulty": 2, "targetIds": ["fw-vesel"], "prompt": "Găsește și corectează cuvântul care nu se potrivește.", "response": { "tokens": ["Ea", "era", "foarte", "tristă", "că", "a", "câștigat", "concursul."], "errorTokenIndex": 3, "correctToken": "veselă", "explanation": "Dacă a câștigat concursul, cuvântul potrivit e «veselă», nu «tristă» — «tristă» nu are sens într-o situație fericită." } },
-    { "id": "ex-topic01-free-01", "stage": "transfer", "responseMode": "openText", "difficulty": 2, "targetIds": ["fw-vesel", "fw-rapid"], "prompt": "Scrie o propoziție proprie cu un cuvânt care înseamnă aproape același lucru ca «vesel» sau ca «rapid».", "response": { "instructions": "Folosește cel puțin unul dintre cele două cuvinte.", "modelAnswer": "Sunt bucuros când ies afară să mă joc, mai ales dacă alerg iute prin parc.", "selfCheckCriteria": ["Am folosit un cuvânt cu înțeles asemănător lui «vesel» sau «rapid»?", "Propoziția are sens?"] } }
+    {
+      "id": "ex-topic01-mcq-01",
+      "stage": "guided",
+      "responseMode": "multipleChoice",
+      "difficulty": 1,
+      "targetIds": ["fw-senin"],
+      "prompt": "Alege cuvântul cu înțeles asemănător.",
+      "response": {
+        "text": "Dimineața, cerul era senin deasupra parcului. Ce cuvânt poate înlocui «senin» fără să schimbe sensul propoziției?",
+        "options": ["limpede", "înnorat", "ploios"],
+        "correctIndices": [0]
+      }
+    },
+    {
+      "id": "ex-topic01-mcq-02",
+      "stage": "guided",
+      "responseMode": "multipleChoice",
+      "difficulty": 1,
+      "targetIds": ["fw-geros"],
+      "prompt": "Alege varianta potrivită pentru context.",
+      "response": {
+        "text": "În ianuarie, vântul geros ne-a făcut să ne punem mănușile groase. Care cuvânt are înțeles asemănător cu «geros»?",
+        "options": ["friguros", "călduros", "blând"],
+        "correctIndices": [0]
+      }
+    },
+    {
+      "id": "ex-topic01-fillblank-01",
+      "stage": "guided",
+      "responseMode": "fillBlank",
+      "difficulty": 1,
+      "targetIds": ["fw-senin"],
+      "prompt": "Completează spațiul liber cu un cuvânt cu înțeles asemănător.",
+      "response": {
+        "text": "După ploaie, cerul a devenit din nou senin — adică ___ (fără nori).",
+        "correctAnswers": ["limpede", "clar", "curat", "însorit", "luminos", "albastru"]
+      }
+    },
+    {
+      "id": "ex-topic01-wordbank-01",
+      "stage": "guided",
+      "responseMode": "wordBank",
+      "difficulty": 2,
+      "targetIds": ["fw-senin", "fw-geros"],
+      "prompt": "Alege din bancă cuvântul cu înțeles asemănător potrivit fiecărei părți a propoziției.",
+      "response": {
+        "text": "La munte, aerul de iarnă era {{b1}} (foarte geros), dar cerul rămăsese {{b2}} (complet senin).",
+        "bank": [
+          { "id": "wb-rece", "word": "rece" },
+          { "id": "wb-limpede", "word": "limpede" },
+          { "id": "wb-incetosat", "word": "încețoșat" }
+        ],
+        "blanks": [
+          { "marker": "b1", "correctWordId": "wb-rece" },
+          { "marker": "b2", "correctWordId": "wb-limpede" }
+        ]
+      }
+    },
+    {
+      "id": "ex-topic01-error-01",
+      "stage": "independent",
+      "responseMode": "errorCorrection",
+      "difficulty": 2,
+      "targetIds": ["fw-geros"],
+      "prompt": "Găsește cuvântul nepotrivit pentru iarnă și înlocuiește-l cu cuvântul-cheie potrivit («senin» sau «geros»).",
+      "response": {
+        "tokens": ["În", "ianuarie,", "vântul", "fierbinte", "de", "la", "munte", "a", "înghețat", "lacul."],
+        "errorTokenIndex": 3,
+        "correctToken": "geros",
+        "explanation": "Iarna, vântul care îngheață lacul este «geros» (foarte rece), nu «fierbinte»."
+      }
+    },
+    {
+      "id": "ex-topic01-mcq-03",
+      "stage": "independent",
+      "responseMode": "multipleChoice",
+      "difficulty": 2,
+      "targetIds": ["fw-senin"],
+      "prompt": "Alege propoziția în care cuvântul cu înțeles asemănător lui «senin» este folosit corect.",
+      "response": {
+        "text": "Vrem să înlocuim «senin» într-o propoziție despre vreme. Care variantă păstrează același sens?",
+        "options": [
+          "Cerul era limpede după furtună, așa că am văzut curcubeul.",
+          "Cerul era plumburiu după furtună, așa că am văzut curcubeul.",
+          "Cerul era umed după furtună, așa că am văzut curcubeul."
+        ],
+        "correctIndices": [0]
+      }
+    },
+    {
+      "id": "ex-topic01-free-01",
+      "stage": "transfer",
+      "responseMode": "openText",
+      "difficulty": 2,
+      "targetIds": ["fw-senin", "fw-geros"],
+      "prompt": "Scrie două propoziții scurte despre vreme: una cu un cuvânt cu înțeles asemănător lui «senin» și una cu un cuvânt cu înțeles asemănător lui «geros».",
+      "response": {
+        "instructions": "Poți folosi cuvinte precum «limpede», «însorit», «friguros», «rece» sau «înghețat».",
+        "modelAnswer": "Azi avem un cer limpede, perfect pentru bicicletă. Ieri însă a bătut un vânt friguros de la munte.",
+        "selfCheckCriteria": [
+          "Am descris vremea folosind un cuvânt cu înțeles asemănător lui «senin»?",
+          "Am folosit și un cuvânt cu înțeles asemănător lui «geros»?",
+          "Ambele propoziții au sens și sunt scrise corect?"
+        ]
+      }
+    }
   ]
 }

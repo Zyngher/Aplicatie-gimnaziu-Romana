@@ -48,21 +48,27 @@ export function Ordering({ exercise, onSubmit }: Props) {
       <ol className={styles.list}>
         {order.map((itemIndex, position) => (
           <li key={itemIndex} className={styles.item}>
-            {items[itemIndex]}
-            <button
-              type="button"
-              onClick={() => moveUp(position)}
-              aria-label={`Mută în sus: ${items[itemIndex]}`}
-            >
-              ↑
-            </button>
-            <button
-              type="button"
-              onClick={() => moveDown(position)}
-              aria-label={`Mută în jos: ${items[itemIndex]}`}
-            >
-              ↓
-            </button>
+            <span>{items[itemIndex]}</span>
+            <span className={styles.controls}>
+              <button
+                type="button"
+                className={styles.moveButton}
+                onClick={() => moveUp(position)}
+                aria-label={`Mută în sus: ${items[itemIndex]}`}
+                disabled={submitted || position === 0}
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                className={styles.moveButton}
+                onClick={() => moveDown(position)}
+                aria-label={`Mută în jos: ${items[itemIndex]}`}
+                disabled={submitted || position === order.length - 1}
+              >
+                ↓
+              </button>
+            </span>
           </li>
         ))}
       </ol>

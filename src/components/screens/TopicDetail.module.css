@@ -11,9 +11,13 @@
   margin: var(--space-4) 0 var(--space-4);
 }
 
+.sectionHeading {
+  composes: heading-2 from global;
+  margin: 0 0 var(--space-3);
+}
+
 .wordsHeading {
-  composes: eyebrow from global;
-  color: var(--sub);
+  composes: heading-2 from global;
   margin: var(--space-6) 0 var(--space-4);
 }
 
@@ -52,4 +56,29 @@
   color: var(--accent-pen);
   font-weight: 700;
   margin-left: var(--space-2);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .exerciseButton {
+    font-size: 17px;
+    padding: 14px 18px;
+  }
+}
+
+@media (min-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .wordsHeading {
+    margin-top: 0;
+  }
 }

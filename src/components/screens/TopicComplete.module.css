@@ -10,8 +10,23 @@
 
 .percent {
   composes: eyebrow from global;
-  color: var(--sub);
+  color: var(--sub-text);
   margin-bottom: var(--space-4);
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.65) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
 }
 
 /* display: flex, nu inline-flex — acelasi fix ca in SetComplete.module.css (explicatia acolo). */
@@ -19,4 +34,12 @@
   composes: stamp from global;
   display: flex;
   margin: 0 auto var(--space-6);
+  animation: stampSlam 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+    transform: rotate(-6deg);
+  }
 }

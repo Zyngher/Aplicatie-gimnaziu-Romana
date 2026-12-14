@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "set-05-intr-o-dintr-o-printr-o",
   "order": 5,
-  "characterId": null,
+  "characterId": "char-brate-robotice",
   "title": "Într-o, Dintr-o, Printr-o",
   "pairs": [
     { "id": "og-intr-o-intro", "formA": "într-o", "formB": "întro", "explanation": "«Într-o» este contracția prepoziției «în» cu articolul nehotărât «o» — cratima arată că cele două cuvinte se rostesc împreună. Nu se scrie «întro», ca un singur cuvânt fără cratimă.", "contrastExamples": ["Am găsit cheile într-o geantă veche, uitată în debara.", "Ne-am oprit într-o pauză scurtă, la jumătatea drumului."] },

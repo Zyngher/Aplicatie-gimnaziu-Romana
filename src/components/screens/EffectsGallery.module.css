@@ -1,0 +1,310 @@
+.screen {
+  composes: notebook-page content-column from global;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.navLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.navLink {
+  composes: action-button from global;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45em 0.9em;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.navLink:hover {
+  border-color: var(--accent);
+  color: var(--accent-pen);
+}
+
+.devPill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(126, 200, 227, 0.25);
+  border: 1px solid rgba(126, 200, 227, 0.75);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.title {
+  composes: heading-1 from global;
+  margin: 0 0 var(--space-2);
+}
+
+.subtitle {
+  margin: 0 0 var(--space-4);
+  font-size: 16px;
+  color: var(--sub-text);
+  max-width: 780px;
+}
+
+.controlsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px dashed rgba(141, 129, 117, 0.4);
+}
+
+.modeToggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.modeBtn,
+.modeBtnActive {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.modeBtnActive {
+  border-color: var(--accent);
+  background: #fdf3e7;
+  color: var(--accent-pen);
+}
+
+.replayAllBtn {
+  background: var(--accent);
+  color: var(--paper);
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 0.5em 1.15em;
+}
+
+.replayAllBtn:hover {
+  background: var(--accent-pen);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+.gridItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px dashed rgba(141, 129, 117, 0.28);
+}
+
+.itemTop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.setBadge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(253, 250, 243, 0.9);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--sub-text);
+}
+
+.itemName {
+  composes: heading-2 from global;
+  margin: var(--space-1) 0 0;
+}
+
+.effectName {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-pen);
+}
+
+.specList {
+  margin: var(--space-1) 0 0;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.specRow {
+  display: flex;
+  gap: 6px;
+}
+
+.specRow dt {
+  font-weight: 800;
+  color: var(--sub-text);
+  flex-shrink: 0;
+}
+
+.specRow dd {
+  margin: 0;
+}
+
+.focusWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.focusPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.focusPill,
+.focusPillActive {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 13px 5px 7px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.focusPillActive {
+  border-color: var(--accent);
+  background: #fdf3e7;
+  color: var(--accent-pen);
+}
+
+.focusThumb {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.focusStageWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0 var(--space-4);
+}
+
+.focusBadge {
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5cf5a, #f0b43b);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.focusTitle {
+  composes: heading-1 from global;
+  margin: 0;
+}
+
+.focusTagline {
+  font-family: var(--font-speech);
+  font-size: 25px;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0;
+}
+
+.focusSpecs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  width: min(100%, 660px);
+  margin-top: var(--space-2);
+  text-align: left;
+}
+
+.focusSpecCard {
+  padding: var(--space-3);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(253, 250, 243, 0.9);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.focusSpecCard strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent-pen);
+}
+
+.focusSpecCard p {
+  margin: 0;
+}
+
+.focusHint {
+  margin: var(--space-2) 0 0;
+  font-size: 13px;
+  color: var(--sub-text);
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .navLinks {
+    width: 100%;
+  }
+
+  .navLink {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .replayAllBtn {
+    width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .focusSpecs {
+    grid-template-columns: 1fr;
+  }
+}

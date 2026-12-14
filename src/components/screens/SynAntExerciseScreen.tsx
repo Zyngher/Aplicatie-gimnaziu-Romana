@@ -6,12 +6,7 @@ import { useNavigation } from '../../lib/navigation';
 import { HomeButton } from '../HomeButton';
 import { MarkerButton } from '../MarkerButton';
 import { MascotMoment } from '../MascotMoment';
-import { MultipleChoice } from '../exercises/MultipleChoice';
-import { FillBlank } from '../exercises/FillBlank';
-import { WordBank } from '../exercises/WordBank';
-import { Ordering } from '../exercises/Ordering';
-import { ErrorCorrection } from '../exercises/ErrorCorrection';
-import { OpenText } from '../exercises/OpenText';
+import { ExerciseRenderer } from '../exercises/ExerciseRenderer';
 import styles from './SynAntExerciseScreen.module.css';
 
 const UNIT_ID = 'sinonime-antonime';
@@ -61,54 +56,41 @@ export function SynAntExerciseScreen() {
         ← Înapoi
       </button>
       <HomeButton />
-      <div className={styles.mascotSlot}>
-        <MascotMoment variant={feedback === 'correct' ? 'ras' : 'idle'} size="companion" />
-      </div>
-      <p className={styles.progress}>
-        Exercițiul {exerciseIndex + 1} din {topic.exercises.length}
-      </p>
-      {exercise.responseMode === 'multipleChoice' && (
-        <MultipleChoice key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {exercise.responseMode === 'fillBlank' && (
-        <FillBlank key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {exercise.responseMode === 'wordBank' && (
-        <WordBank key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {exercise.responseMode === 'ordering' && (
-        <Ordering key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {exercise.responseMode === 'errorCorrection' && (
-        <ErrorCorrection key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {exercise.responseMode === 'openText' && (
-        <OpenText key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
-      )}
-      {feedback !== null && (
-        <div>
-          <p className={feedback === 'correct' ? styles.feedbackCorrect : styles.feedbackIncorrect}>
-            {feedback === 'correct'
-              ? 'Corect!'
-              : 'Nu-i nimic! Mai încearcă o dată, sau treci mai departe.'}
-          </p>
-          {feedback === 'incorrect' && correctAnswerText && (
-            <p className={styles.correctAnswerHint}>{correctAnswerText}</p>
-          )}
-          {feedback === 'incorrect' && (
-            <button type="button" className={styles.retryButton} onClick={handleRetry}>
-              Încearcă din nou
-            </button>
-          )}
-          <MarkerButton
-            color="var(--marker-ortograme)"
-            className={styles.continueButton}
-            onClick={handleContinue}
-          >
-            Continuă
-          </MarkerButton>
+      <div className={styles.exerciseLayout}>
+        <div className={styles.mascotSlot}>
+          <MascotMoment variant={feedback === 'correct' ? 'ras' : 'idle'} size="companion" />
         </div>
-      )}
+        <div className={styles.exerciseContent}>
+          <p className={styles.progress}>
+            Exercițiul {exerciseIndex + 1} din {topic.exercises.length}
+          </p>
+          <ExerciseRenderer key={exerciseKey} exercise={exercise} onSubmit={handleSubmit} />
+          {feedback !== null && (
+            <div>
+              <p className={feedback === 'correct' ? styles.feedbackCorrect : styles.feedbackIncorrect}>
+                {feedback === 'correct'
+                  ? 'Corect!'
+                  : 'Nu-i nimic! Mai încearcă o dată, sau treci mai departe.'}
+              </p>
+              {feedback === 'incorrect' && correctAnswerText && (
+                <p className={styles.correctAnswerHint}>{correctAnswerText}</p>
+              )}
+              {feedback === 'incorrect' && (
+                <button type="button" className={styles.retryButton} onClick={handleRetry}>
+                  Încearcă din nou
+                </button>
+              )}
+              <MarkerButton
+                color="var(--marker-ortograme)"
+                className={styles.continueButton}
+                onClick={handleContinue}
+              >
+                Continuă
+              </MarkerButton>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

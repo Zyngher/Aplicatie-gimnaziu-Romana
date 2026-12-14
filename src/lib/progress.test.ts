@@ -1,13 +1,16 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
   loadProgress, getItemProgress, markExerciseCompleted, markOpenTextSelfCheck,
-  computeSetProgressPercent, getSetProgressPercent, buildProgressKey,
+  computeSetProgressPercent, getSetProgressPercent, buildProgressKey, getCompletedExerciseIds,
+  setActiveProgressNamespace, replaceActiveProgress, loadGuestProgress, clearGuestProgress,
+  subscribeProgressChanges,
 } from './progress';
 import type { ItemProgress } from '../types/progress';
 
 const KEY = 'ortograme:set-06-sa-sau-ia-iau';
 
 beforeEach(() => {
+  setActiveProgressNamespace(null);
   window.localStorage.clear();
 });
 
@@ -120,5 +123,66 @@ describe('saveProgress — D1: cade grațios dacă localStorage aruncă la scrie
     } finally {
       setItemSpy.mockRestore();
     }
+  });
+});
+
+describe('getCompletedExerciseIds', () => {
+  it('returnează un Set gol pentru progres gol', () => {
+    const item: ItemProgress = { completedExerciseIds: [], openTextSelfMarkedOk: {}, lastAccessedAt: '' };
+    expect(getCompletedExerciseIds(item)).toEqual(new Set());
+  });
+
+  it('reunește exercițiile completate cu openText marcat ok=true, ignoră ok=false și deduplică', () => {
+    const item: ItemProgress = {
+      completedExerciseIds: ['ex-1', 'ex-2'],
+      openTextSelfMarkedOk: { 'ex-2': true, 'ex-3': true, 'ex-4': false },
+      lastAccessedAt: '',
+    };
+    expect(getCompletedExerciseIds(item)).toEqual(new Set(['ex-1', 'ex-2', 'ex-3']));
+  });
+});
+
+describe('namespace profiluri & abonare schimbari progres', () => {
+  it('izoleaza progresul pe namespace-uri diferite si pastreaza guest separat', () => {
+    markExerciseCompleted(KEY, 'ex-guest');
+    expect(loadGuestProgress()[KEY].completedExerciseIds).toEqual(['ex-guest']);
+
+    setActiveProgressNamespace('cloud:u1:p1');
+    expect(loadProgress()).toEqual({});
+
+    replaceActiveProgress({
+      [KEY]: {
+        completedExerciseIds: ['ex-kid'],
+        openTextSelfMarkedOk: {},
+        lastAccessedAt: '2026-12-14T12:00:00.000Z',
+      },
+    });
+    expect(loadProgress()[KEY].completedExerciseIds).toEqual(['ex-kid']);
+    expect(loadGuestProgress()[KEY].completedExerciseIds).toEqual(['ex-guest']);
+
+    clearGuestProgress();
+    expect(loadGuestProgress()).toEqual({});
+    expect(loadProgress()[KEY].completedExerciseIds).toEqual(['ex-kid']);
+  });
+
+  it('notifica abonatii la completarea exercitiilor, dar nu la replaceActiveProgress', () => {
+    const events: string[][] = [];
+    const unsubscribe = subscribeProgressChanges((store) => {
+      events.push(store[KEY]?.completedExerciseIds ?? []);
+    });
+
+    replaceActiveProgress({
+      [KEY]: {
+        completedExerciseIds: ['ex-init'],
+        openTextSelfMarkedOk: {},
+        lastAccessedAt: '2026-12-14T12:00:00.000Z',
+      },
+    });
+    expect(events).toEqual([]);
+
+    markExerciseCompleted(KEY, 'ex-nou');
+    expect(events).toEqual([['ex-init', 'ex-nou']]);
+
+    unsubscribe();
   });
 });

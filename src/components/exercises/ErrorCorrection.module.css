@@ -15,8 +15,14 @@
    scopat acum la modulul propriu in loc de o clasa globala. */
 .token {
   background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  border-radius: 3px 8px 4px 7px / 7px 4px 8px 3px;
+  color: var(--ink);
+  transition: border-color 0.12s, background-color 0.12s;
+}
+
+.token:hover:not(:disabled) {
+  border-color: var(--ink);
 }
 
 .token[aria-pressed='true'] {
@@ -25,10 +31,14 @@
   color: var(--paper);
 }
 
+.token[aria-pressed='true']:disabled {
+  color: var(--paper);
+}
+
 .label {
   composes: eyebrow from global;
   display: block;
-  color: var(--sub);
+  color: var(--sub-text);
   margin-bottom: var(--space-2);
 }
 
@@ -36,12 +46,22 @@
   composes: exercise-text from global;
   width: 100%;
   background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 3px 9px 4px 8px / 8px 4px 9px 3px;
+  color: var(--ink);
+  padding: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.input:focus {
+  border-color: var(--accent);
 }
 
 .explanation {
   composes: exercise-text from global;
-  color: var(--sub);
+  color: var(--sub-text);
   margin-top: var(--space-4);
+  border-left: 3px solid var(--accent-pen);
+  padding-left: var(--space-3);
 }

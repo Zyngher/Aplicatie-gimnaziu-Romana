@@ -11,7 +11,7 @@
 .label {
   composes: eyebrow from global;
   display: block;
-  color: var(--sub);
+  color: var(--sub-text);
   margin-bottom: var(--space-2);
 }
 
@@ -19,6 +19,14 @@
   composes: exercise-text from global;
   width: 100%;
   background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 3px 9px 4px 8px / 8px 4px 9px 3px;
+  color: var(--ink);
+  padding: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.input:focus {
+  border-color: var(--accent);
 }

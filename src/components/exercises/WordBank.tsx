@@ -41,6 +41,7 @@ export function WordBank({ exercise, onSubmit }: Props) {
               aria-label={`Spațiu ${blankPosition}`}
               value={selections[marker] ?? ''}
               onChange={(e) => setSelections((s) => ({ ...s, [marker]: e.target.value }))}
+              disabled={submitted}
             >
               <option value="" disabled>
                 alege

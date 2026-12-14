@@ -5,6 +5,7 @@
   --margin-line: #e0a7a2;
   --ink: #241f1a;
   --sub: #8d8175;
+  --sub-text: #6e6358;
   --accent: #c23b33;
   --accent-pen: #b5342b;
   --border: #e8e0d2;
@@ -28,6 +29,10 @@
 
 html, body, #root {
   height: 100%;
+}
+
+html, body {
+  overflow-x: clip;
 }
 
 body {
@@ -65,6 +70,22 @@ button:disabled * {
   color: inherit;
 }
 
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+/* Previne zoom-ul automat pe iOS Safari la focus pe inputuri (<16px) */
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
@@ -92,12 +113,49 @@ button:disabled * {
   background: var(--margin-line);
 }
 
-/* Coloana de continut plafonata la desktop — folosita de ecranele cu o singura coloana
-   (Home, SetDetail, ExerciseScreen). OrtogrameHome NU o foloseste pe intregul ecran —
-   are propriul layout responsive (grid la >=768px), vezi Task 4. */
+/* Pe telefoane inguste (<600px), recupereaza spatiul din stanga pastrand linia rosie de caiet */
+@media (max-width: 599px) {
+  .notebook-page {
+    padding: var(--space-4) var(--space-3) var(--space-8) 26px;
+  }
+
+  .notebook-page::before {
+    left: 14px;
+  }
+}
+
+/* Pe desktop (>=768px), pagina de caiet se scaleaza pana la 1600px peste fundalul ilustrat de birou,
+   cu spatiu liber in jur si tipografie scalata confortabil. Pe mobil (<768px), ramane 100% pe latime. */
 @media (min-width: 768px) {
+  body {
+    background-color: #efe5d4;
+    background-image: url('/backgrounds/desk-doodles.jpg');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  #root {
+    min-height: 100%;
+    height: auto;
+    padding: 28px 24px 48px;
+  }
+
+  .notebook-page {
+    min-height: calc(100vh - 76px);
+    padding: 36px 52px 56px 76px;
+    border-radius: 12px;
+    border: 1px solid rgba(36, 31, 26, 0.12);
+    box-shadow: 0 14px 36px rgba(36, 31, 26, 0.16), 0 2px 8px rgba(36, 31, 26, 0.08);
+  }
+
+  .notebook-page::before {
+    left: 48px;
+  }
+
   .content-column {
-    max-width: 560px;
+    max-width: 1600px;
     margin: 0 auto;
   }
 }
@@ -129,6 +187,20 @@ button:disabled * {
   font-size: 18px;
   line-height: 1.5;
   margin: 0;
+}
+
+@media (min-width: 768px) {
+  .heading-1 {
+    font-size: 30px;
+  }
+
+  .heading-2 {
+    font-size: 20px;
+  }
+
+  .exercise-text {
+    font-size: 20px;
+  }
 }
 
 .stamp {
@@ -171,4 +243,16 @@ button:disabled * {
   border-radius: 3px 9px 4px 8px / 8px 4px 9px 3px;
   font-size: 15px;
   font-weight: 700;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

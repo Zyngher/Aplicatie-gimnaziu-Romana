@@ -3,7 +3,7 @@
   "id": "set-13-sale-tei-var-vii-las",
   "order": 13,
   "characterId": null,
-  "title": "Vreodată / Vreo dată, Tei / Te-i, Var / V-ar, Vii / Vi-i, Laș / L-aș",
+  "title": "Vreodată / Vreo dată, Cândva / Când va, Var / V-ar, Vii / Vi-i, Laș / L-aș",
   "pairs": [
     {
       "id": "og-vreodata-vreo-data",
@@ -16,13 +16,13 @@
       ]
     },
     {
-      "id": "og-tei-te-i",
-      "formA": "tei",
-      "formB": "te-i",
-      "explanation": "„Tei” e substantiv — un copac cu flori parfumate, folosite și la ceai. „Te-i” e o formă mai rar întâlnită, scrisă cu cratimă, din pronumele „te” + auxiliarul de viitor „i” — arată ce vei face tu, într-un stil mai vechi sau popular.",
+      "id": "og-candva-cand-va",
+      "formA": "cândva",
+      "formB": "când va",
+      "explanation": "„Cândva” (un singur cuvânt) e adverb de timp — înseamnă „odinioară” sau „la un moment dat, în trecut ori în viitor”. „Când va” (două cuvinte) e adverbul „când” + auxiliarul de viitor „va”, urmat de un verb care arată o acțiune viitoare.",
       "contrastExamples": [
-        "În curtea bunicilor crește un tei (copacul) bătrân și înflorit.",
-        "Dacă te-i (tu vei) grăbi, prinzi autobuzul la timp."
+        "Cândva (odinioară), în locul parcului era o livadă mare de meri.",
+        "Nu știu când va (la ce moment urmează) începe spectacolul de teatru."
       ]
     },
     {
@@ -63,11 +63,11 @@
       "responseMode": "multipleChoice",
       "difficulty": 1,
       "theme": "travel",
-      "targetIds": ["og-tei-te-i"],
+      "targetIds": ["og-candva-cand-va"],
       "prompt": "Alege forma corectă.",
       "response": {
-        "text": "În curtea bunicilor crește un ___ bătrân și înflorit.",
-        "options": ["tei", "te-i"],
+        "text": "___, bunicii mei aveau o grădină plină de cireși lângă casă.",
+        "options": ["Cândva", "Când va"],
         "correctIndices": [0]
       }
     },
@@ -145,18 +145,18 @@
       "stage": "guided",
       "responseMode": "wordBank",
       "difficulty": 2,
-      "targetIds": ["og-tei-te-i", "og-var-v-ar"],
+      "targetIds": ["og-candva-cand-va", "og-var-v-ar"],
       "prompt": "Alege din bancă forma potrivită pentru fiecare spațiu.",
       "response": {
-        "text": "La umbra unui {{b1}} bătrân, ne-am gândit că {{b2}} plăcea o limonadă rece.",
+        "text": "Nu știm {{b1}} veni vacanța, dar {{b2}} plăcea o excursie la munte.",
         "bank": [
-          { "id": "wb-tei", "word": "tei" },
-          { "id": "wb-te-i", "word": "te-i" },
+          { "id": "wb-candva", "word": "cândva" },
+          { "id": "wb-cand-va", "word": "când va" },
           { "id": "wb-var", "word": "var" },
           { "id": "wb-v-ar", "word": "v-ar" }
         ],
         "blanks": [
-          { "marker": "b1", "correctWordId": "wb-tei" },
+          { "marker": "b1", "correctWordId": "wb-cand-va" },
           { "marker": "b2", "correctWordId": "wb-v-ar" }
         ]
       }

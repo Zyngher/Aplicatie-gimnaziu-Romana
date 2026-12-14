@@ -2,6 +2,93 @@
   composes: notebook-page content-column from global;
 }
 
+.accountBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
+  background: rgba(253, 250, 243, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.accountStatus {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sub-text);
+}
+
+.accountStatus strong {
+  color: var(--ink);
+}
+
+.syncBadge {
+  color: var(--sub-text);
+}
+
+.accountButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.accountButton:hover {
+  border-color: var(--accent);
+  color: var(--accent-pen);
+}
+
+.mergeBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  background: #fdf3e7;
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+}
+
+.mergeText {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.mergeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.mergePrimary {
+  background: var(--accent);
+  color: var(--paper);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mergeSecondary {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
 .header {
   display: flex;
   align-items: flex-start;
@@ -15,7 +102,7 @@
 }
 
 .subtitle {
-  color: var(--sub);
+  color: var(--sub-text);
   margin: 0 0 var(--space-6);
 }
 
@@ -36,10 +123,43 @@
 .unitButton {
   width: 100%;
   text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
   background: var(--paper);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: var(--space-4);
+}
+
+.unitIconWrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.unitIconOrtograme {
+  background: rgba(194, 59, 51, 0.11);
+  color: #c23b33;
+}
+
+.unitIconSynAnt {
+  background: rgba(46, 125, 107, 0.12);
+  color: #2e7d6b;
+}
+
+.unitIconLiteratura {
+  background: rgba(110, 99, 88, 0.12);
+  color: var(--sub-text);
+}
+
+.unitBody {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .unitTitle {
@@ -48,5 +168,241 @@
 
 .badge {
   composes: eyebrow from global;
-  color: var(--sub);
+  color: var(--sub-text);
+}
+
+@media (min-width: 768px) {
+  .subtitle {
+    font-size: 18px;
+  }
+
+  .unitList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .unitButton {
+    min-height: 96px;
+  }
+}
+
+@keyframes stickerJump {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-9px) scale(1.16) rotate(-6deg);
+  }
+  65% {
+    transform: translateY(1px) scale(0.95) rotate(4deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes newBadgePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.stickerTray {
+  border: 1.5px dashed var(--sub);
+  border-radius: 12px;
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-6) 0 0;
+  background: rgba(253, 250, 243, 0.78);
+}
+
+.stickerTrayHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.stickerTrayTitle {
+  composes: eyebrow from global;
+  color: var(--sub-text);
+  margin: 0;
+}
+
+.trayBarTrack {
+  width: min(100%, 260px);
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(141, 129, 117, 0.2);
+  overflow: hidden;
+}
+
+.trayBarFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f0b43b, #c23b33);
+  transition: width 0.35s ease-out;
+}
+
+.emoteGuide {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--sub-text);
+}
+
+.stickerList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.stickerBadge,
+.stickerBadgeLocked {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, border-color 0.18s ease-out;
+}
+
+.stickerBadge {
+  border-color: #e6b84c;
+  background: linear-gradient(135deg, rgba(245, 207, 90, 0.24), var(--paper) 65%);
+  box-shadow: 0 3px 10px rgba(201, 154, 30, 0.16);
+}
+
+.stickerBadge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(201, 154, 30, 0.24);
+}
+
+.stickerBadge:hover .stickerImg {
+  transform: rotate(-5deg) scale(1.06);
+}
+
+.stickerBadge[aria-pressed='true'],
+.stickerBadgeLocked[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.stickerImg {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.2s ease-out;
+}
+
+.stickerImgJumping {
+  animation: stickerJump 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stickerBadgeLocked .stickerImg {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.stickerName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.stickerBadgeLocked .stickerName {
+  color: var(--sub-text);
+}
+
+.stickerStar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f5cf5a;
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.newPill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  animation: newBadgePulse 1.8s ease-in-out infinite;
+}
+
+.stickerFeedback {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 10px;
+  background: rgba(253, 250, 243, 0.95);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+@media (max-width: 599px) {
+  .accountBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .accountButton {
+    width: 100%;
+    text-align: center;
+  }
+
+  .mergeActions {
+    width: 100%;
+  }
+
+  .mergePrimary,
+  .mergeSecondary {
+    flex: 1 1 auto;
+  }
+
+  .header {
+    gap: var(--space-3);
+  }
+
+  .stickerTray {
+    padding: var(--space-3);
+  }
+
+  .stickerImg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stickerBadge,
+  .stickerBadgeLocked,
+  .stickerImg {
+    transition: none;
+  }
+
+  .stickerBadge:hover,
+  .stickerBadge:hover .stickerImg {
+    transform: none;
+  }
+
+  .stickerImgJumping,
+  .newPill {
+    animation: none;
+  }
 }

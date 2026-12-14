@@ -1,0 +1,139 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.toggleButton {
+  min-height: 36px;
+  min-width: 64px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--paper);
+  color: var(--sub-text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.toggleButton:hover:not(:disabled) {
+  border-color: var(--sub);
+  color: var(--ink);
+}
+
+.pinBoxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.pinSlot,
+.pinSlotFilled {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pinSlotFilled {
+  border-color: var(--accent);
+  background: #fdf3e7;
+}
+
+.pinInput {
+  width: 100%;
+  min-height: 44px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  text-align: center;
+  letter-spacing: 0.35em;
+}
+
+.pinInput:focus {
+  border-color: var(--accent);
+  background: #ffffff;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.keyButton,
+.actionKey {
+  width: 100%;
+  min-height: 52px;
+  min-width: 0;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 2px 0 rgba(36, 31, 26, 0.08);
+  transition: background-color 110ms ease, border-color 110ms ease;
+}
+
+.keyButton {
+  font-size: 20px;
+}
+
+.actionKey {
+  font-size: 14px;
+  color: var(--sub-text);
+}
+
+.keyButton:hover:not(:disabled),
+.actionKey:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #fdf3e7;
+  color: var(--ink);
+}
+
+.keyButton:active:not(:disabled),
+.actionKey:active:not(:disabled) {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+
+@media (max-width: 479px) {
+  .keypad {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .keyButton,
+  .actionKey {
+    min-height: 48px;
+  }
+}

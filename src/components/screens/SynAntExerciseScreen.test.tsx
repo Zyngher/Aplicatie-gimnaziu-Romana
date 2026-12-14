@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NavigationProvider, useNavigation, type Screen } from '../../lib/navigation';
+import { getTopicById } from '../../lib/synant-content-loader';
 import { loadProgress } from '../../lib/progress';
 import { SynAntExerciseScreen } from './SynAntExerciseScreen';
 import { ErrorBoundary } from '../ErrorBoundary';
@@ -13,7 +14,7 @@ function CurrentScreenProbe() {
 }
 
 // Indici reali in topic-01-vremea-vesela.json:
-// 0 mcq-01, 1 mcq-02, 2 fillblank-01, 3 wordbank-01, 4 error-01, 5 free-01 (openText).
+// 0 mcq-01, 1 mcq-02, 2 fillblank-01, 3 wordbank-01, 4 error-01, 5 mcq-03, 6 free-01 (openText).
 function stackAt(exerciseIndex: number): Screen[] {
   return [
     { name: 'home' },
@@ -43,7 +44,7 @@ describe('SynAntExerciseScreen', () => {
   it('randeaza multipleChoice si salveaza progresul la raspuns corect', async () => {
     const user = userEvent.setup();
     render(<NavigationProvider initialStack={stackAt(0)}><SynAntExerciseScreen /></NavigationProvider>);
-    await user.click(screen.getByRole('radio', { name: 'vesel' }));
+    await user.click(screen.getByRole('radio', { name: 'limpede' }));
     await user.click(screen.getByRole('button', { name: /^verifică$/i }));
     expect(screen.getByText(/corect!/i)).toBeInTheDocument();
     const store = loadProgress();
@@ -53,37 +54,38 @@ describe('SynAntExerciseScreen', () => {
   it('Continua avanseaza la exercitiul urmator, cu stare proaspata (regresie key={exercise.id})', async () => {
     const user = userEvent.setup();
     render(<NavigationProvider initialStack={stackAt(0)}><SynAntExerciseScreen /></NavigationProvider>);
-    await user.click(screen.getByRole('radio', { name: 'trist' }));
+    await user.click(screen.getByRole('radio', { name: 'înnorat' }));
     await user.click(screen.getByRole('button', { name: /^verifică$/i }));
     await user.click(screen.getByRole('button', { name: /continuă/i }));
-    expect(screen.getByText(/bucuros/i)).toBeInTheDocument();
+    expect(screen.getByText(/friguros/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^verifică$/i })).toBeDisabled();
   });
 
   it('la un raspuns gresit, arata "Incearca din nou" si raspunsul corect', async () => {
     const user = userEvent.setup();
     render(<NavigationProvider initialStack={stackAt(0)}><SynAntExerciseScreen /></NavigationProvider>);
-    await user.click(screen.getByRole('radio', { name: 'trist' }));
+    await user.click(screen.getByRole('radio', { name: 'înnorat' }));
     await user.click(screen.getByRole('button', { name: /^verifică$/i }));
     expect(screen.getByRole('button', { name: /încearcă din nou/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /continuă/i })).toBeInTheDocument();
-    expect(screen.getByText(/răspunsul corect: vesel/i)).toBeInTheDocument();
+    expect(screen.getByText(/răspunsul corect: limpede/i)).toBeInTheDocument();
   });
 
   it('"Incearca din nou" remonteaza exercitiul cu stare proaspata', async () => {
     const user = userEvent.setup();
     render(<NavigationProvider initialStack={stackAt(0)}><SynAntExerciseScreen /></NavigationProvider>);
-    await user.click(screen.getByRole('radio', { name: 'trist' }));
+    await user.click(screen.getByRole('radio', { name: 'înnorat' }));
     await user.click(screen.getByRole('button', { name: /^verifică$/i }));
     await user.click(screen.getByRole('button', { name: /încearcă din nou/i }));
-    expect(screen.getByRole('radio', { name: 'trist' })).not.toBeChecked();
+    expect(screen.getByRole('radio', { name: 'înnorat' })).not.toBeChecked();
     expect(screen.getByRole('button', { name: /^verifică$/i })).toBeDisabled();
   });
 
   it('la ultimul exercitiu din tema, Continua navigheaza la topicComplete', async () => {
     const user = userEvent.setup();
+    const lastIdx = getTopicById('topic-01-vremea-vesela').exercises.length - 1;
     render(
-      <NavigationProvider initialStack={stackAt(5)}>
+      <NavigationProvider initialStack={stackAt(lastIdx)}>
         <SynAntExerciseScreen />
         <CurrentScreenProbe />
       </NavigationProvider>,
@@ -109,10 +111,10 @@ describe('SynAntExerciseScreen', () => {
 describe('SynAntExerciseScreen — index de exercitiu invalid', () => {
   it('un index in afara intervalului valid e prins de ErrorBoundary, nu lasa pagina alba', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    // topic-01 are exact 6 exercitii (indici 0-5) — indexul 6 e primul invalid, real.
+    const invalidIdx = getTopicById('topic-01-vremea-vesela').exercises.length;
     render(
       <ErrorBoundary>
-        <NavigationProvider initialStack={stackAt(6)}>
+        <NavigationProvider initialStack={stackAt(invalidIdx)}>
           <SynAntExerciseScreen />
         </NavigationProvider>
       </ErrorBoundary>,
