@@ -13,6 +13,7 @@
         "supportEmail": "d.danyi1991@gmail.com",
         "authorizedRedirectUris": [
           "https://dascalinactiune.firebaseapp.com/__/auth/handler",
+          "https://dascalinactiune.ro",
           "http://localhost:5173"
         ]
       }
